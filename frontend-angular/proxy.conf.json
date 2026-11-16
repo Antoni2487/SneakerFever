@@ -1,0 +1,9 @@
+{
+  "/api": { "target": "http://localhost:8082", "secure": false },
+  "/categorias/api": { "target": "http://localhost:8082", "secure": false },
+  "/productos/api": { "target": "http://localhost:8082", "secure": false },
+  "/marcas/api": { "target": "http://localhost:8082", "secure": false },
+  "/ventas/api": { "target": "http://localhost:8082", "secure": false },
+  "/clientes/api": { "target": "http://localhost:8082", "secure": false },
+  "/uploads": { "target": "http://localhost:8082", "secure": false }
+}

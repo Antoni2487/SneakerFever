@@ -1,0 +1,210 @@
+// Clases globales reutilizadas por todas las vistas.
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  border: 1px solid transparent;
+  border-radius: $radius;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.btn-primary {
+  @include button-variant($color-primary);
+}
+
+.btn-danger {
+  @include button-variant($color-danger);
+}
+
+.btn-success {
+  @include button-variant($color-success);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: $color-text;
+  border-color: $color-border;
+
+  &:hover:not(:disabled) {
+    background: $color-bg;
+  }
+}
+
+.btn-icon {
+  padding: $space-1 $space-2;
+}
+
+.input {
+  width: 100%;
+  padding: $space-2 $space-3;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  font: inherit;
+  background: $color-surface;
+  color: $color-text;
+
+  &:focus {
+    @include focus-ring;
+  }
+
+  &.is-invalid {
+    border-color: $color-danger;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  margin-bottom: $space-4;
+
+  label {
+    font-size: $font-size-sm;
+    font-weight: 600;
+  }
+}
+
+.form-row {
+  display: grid;
+  gap: $space-4;
+
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  @include card;
+  padding: $space-6;
+}
+
+.alert {
+  padding: $space-3 $space-4;
+  border-radius: $radius;
+  font-size: $font-size-sm;
+  margin-bottom: $space-4;
+
+  &-error {
+    background: rgba($color-danger, 0.1);
+    color: $color-danger-hover;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.125rem $space-2;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &-success {
+    background: rgba($color-success, 0.15);
+    color: color.adjust($color-success, $lightness: -12%);
+  }
+
+  &-danger {
+    background: rgba($color-danger, 0.15);
+    color: $color-danger-hover;
+  }
+
+  &-muted {
+    background: $color-border;
+    color: $color-muted;
+  }
+
+  &-primary {
+    background: rgba($color-primary, 0.15);
+    color: $color-primary-hover;
+  }
+}
+
+.table-wrapper {
+  @include card;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-sm;
+
+  th,
+  td {
+    padding: $space-3 $space-4;
+    text-align: left;
+    border-bottom: 1px solid $color-border;
+  }
+
+  th {
+    background: $color-bg;
+    color: $color-muted;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+
+  tbody tr:hover {
+    background: rgba($color-primary, 0.03);
+  }
+
+  .acciones {
+    white-space: nowrap;
+    text-align: right;
+  }
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  margin-bottom: $space-6;
+
+  p {
+    margin: $space-1 0 0;
+    color: $color-muted;
+  }
+}
+
+.toolbar {
+  display: flex;
+  gap: $space-3;
+  margin-bottom: $space-4;
+
+  .input {
+    max-width: 22rem;
+  }
+}
+
+.empty {
+  padding: $space-6;
+  text-align: center;
+  color: $color-muted;
+}
+
+.text-muted {
+  color: $color-muted;
+}
+
+.text-danger {
+  color: $color-danger;
+}

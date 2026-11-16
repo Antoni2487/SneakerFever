@@ -1,0 +1,37 @@
+@use 'sass:map';
+@use 'sass:color';
+@use 'variables' as *;
+
+// Tarjeta blanca con borde suave y sombra.
+@mixin card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+// Botón de un color: fondo, texto y estado hover/disabled derivados.
+@mixin button-variant($bg, $fg: #fff) {
+  background: $bg;
+  color: $fg;
+  border-color: $bg;
+
+  &:hover:not(:disabled) {
+    background: color.adjust($bg, $lightness: -8%);
+    border-color: color.adjust($bg, $lightness: -8%);
+  }
+}
+
+// Media query por nombre de breakpoint: @include respond-to(md) { ... }
+@mixin respond-to($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// Anillo de foco accesible.
+@mixin focus-ring($color: $color-primary) {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba($color, 0.25);
+  border-color: $color;
+}
