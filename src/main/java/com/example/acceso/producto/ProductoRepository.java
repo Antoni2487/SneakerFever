@@ -21,90 +21,91 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     boolean existsByNombreAndEstadoNot(String nombre, Integer estado);
     boolean existsByNombreAndIdNotAndEstadoNot(String nombre, Long id, Integer estado);
 
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findAllByEstado(Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findAllByEstadoOrderByNombreAsc(Integer estado);
     long countByEstado(Integer estado);
 
     // ===================== Filtros para Navbar =====================
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByImagenIsNotNullAndEstado(Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByImagenIsNullAndEstado(Integer estado);
 
     // Destacados
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByDestacadoTrueAndEstadoAndCategory_NombreIgnoreCase(Integer estado, String nombreCategoria);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByDestacadoTrueAndEstado(Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByDestacadoTrue();
 
     // Por género
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByGeneroAndEstado(Genero genero, Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByGenero(Genero genero);
 
     // SALE (productos en rebaja)
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByDescuentoGreaterThanAndEstado(BigDecimal descuento, Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByDescuentoGreaterThan(BigDecimal descuento);
 
     // Combinaciones para filtros múltiples
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByGeneroAndDestacadoTrueAndEstado(Genero genero, Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByGeneroAndDescuentoGreaterThanAndEstado(Genero genero, BigDecimal descuento, Integer estado);
 
     // ===================== Búsquedas por relaciones =====================
 
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByCategoryAndEstado(Categoria category, Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByCategory_IdAndEstado(Long categoryId, Integer estado);
     long countByCategory(Categoria category);
 
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByBrandAndEstado(Marca brand, Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByBrand_IdAndEstado(Long brandId, Integer estado);
     long countByBrand(Marca brand);
 
     // ===================== Búsquedas por texto =====================
 
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByNombreContainingIgnoreCaseAndEstado(String nombre, Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByNombreContainingIgnoreCase(String nombre);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByNombreContainingIgnoreCaseOrDescripcionContainingIgnoreCaseAndEstado(
         String nombre, String descripcion, Integer estado);
 
     // ===================== Filtros avanzados =====================
 
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByPrecioBetweenAndEstado(BigDecimal precioMin, BigDecimal precioMax, Integer estado);
 
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findTop10ByEstadoOrderByFechaCreacionDesc(Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findTop10ByDestacadoTrueAndEstadoOrderByFechaCreacionDesc(Integer estado);
 
     // ===================== Gestión de Stock ===================== //
 
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByStockAndEstado(Integer stock, Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByStockGreaterThanAndEstado(Integer stock, Integer estado);
-    @EntityGraph(attributePaths = {"category", "brand", "imagenes"})
+    @EntityGraph(attributePaths = {"category", "brand", "brand.imagenes", "imagenes"})
     List<Producto> findByStockLessThanEqualAndEstado(Integer stock, Integer estado);
 
     @Query("SELECT DISTINCT p FROM Producto p " +
            "LEFT JOIN FETCH p.category " +
-           "LEFT JOIN FETCH p.brand " +
+           "LEFT JOIN FETCH p.brand b " +
+           "LEFT JOIN FETCH b.imagenes " +
            "LEFT JOIN FETCH p.imagenes")
     List<Producto> findAllWithRelations();
 
