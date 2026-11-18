@@ -1,3 +1,33 @@
+import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
+import { AuthService } from './core/auth/auth.service';
+import { authGuard } from './core/auth/auth.guard';
+import { invitadoGuard } from './core/auth/invitado.guard';
+import { ShellComponent } from './core/layout/shell/shell.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: 'login',
+    title: 'Iniciar sesión · SneakerFever',
+    canActivate: [invitadoGuard],
+    loadComponent: () => import('./features/auth/login/login.component').then((m) => m.LoginComponent),
+  },
+  {
+    path: '',
+    component: ShellComponent,
+    canActivate: [authGuard],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: () => inject(AuthService).rutaInicial() },
+      {
+        path: '403',
+        title: 'Acceso restringido · SneakerFever',
+        loadComponent: () => import('./features/errors/forbidden/forbidden.component').then((m) => m.ForbiddenComponent),
+      },
+    ],
+  },
+  {
+    path: '**',
+    title: 'No encontrado · SneakerFever',
+    loadComponent: () => import('./features/errors/not-found/not-found.component').then((m) => m.NotFoundComponent),
+  },
+];
