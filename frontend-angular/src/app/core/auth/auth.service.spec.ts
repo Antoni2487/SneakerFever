@@ -73,11 +73,11 @@ describe('AuthService', () => {
   });
 
   it('tienePermiso, opcionesMenu y rutaInicial leen las opciones del perfil', () => {
-    auth.establecerSesion('tok', usuarioCon('CLIENTES', 'PRODUCTOS', 'VENTAS'));
+    auth.establecerSesion('tok', usuarioCon('CLIENTES', 'CATEGORIAS', 'VENTAS'));
     expect(auth.tienePermiso('VENTAS')).toBe(true);
     expect(auth.tienePermiso('USUARIOS')).toBe(false);
-    expect(auth.opcionesMenu().map((o) => o.ruta)).toEqual(['/productos', '/ventas']);
-    expect(auth.rutaInicial()).toBe('/productos');
+    expect(auth.opcionesMenu().map((o) => o.ruta)).toEqual(['/categorias']);
+    expect(auth.rutaInicial()).toBe('/categorias');
   });
 
   it('rutaInicial sin opciones implementadas va a /403', () => {

@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 import { AuthService } from './core/auth/auth.service';
 import { authGuard } from './core/auth/auth.guard';
 import { invitadoGuard } from './core/auth/invitado.guard';
+import { permisoGuard } from './core/auth/permiso.guard';
 import { ShellComponent } from './core/layout/shell/shell.component';
 
 export const routes: Routes = [
@@ -18,6 +19,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: () => inject(AuthService).rutaInicial() },
+      {
+        path: 'categorias',
+        canActivate: [permisoGuard],
+        data: { permiso: 'CATEGORIAS' },
+        loadChildren: () => import('./features/categorias/categorias.routes').then((m) => m.CATEGORIAS_ROUTES),
+      },
       {
         path: '403',
         title: 'Acceso restringido · SneakerFever',

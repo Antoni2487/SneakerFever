@@ -5,7 +5,8 @@ import { ApiEnvelope } from '../http/api.types';
 import { Opcion, Usuario } from '../../shared/models/usuario';
 
 /** Rutas del panel implementadas en Angular (el resto queda para la semana 18). */
-export const RUTAS_IMPLEMENTADAS = ['/categorias', '/productos', '/ventas'];
+// Solo los módulos ya migrados a Angular; los demás se agregan al implementarlos.
+export const RUTAS_IMPLEMENTADAS = ['/categorias'];
 
 interface RespuestaToken extends ApiEnvelope {
   accessToken?: string;

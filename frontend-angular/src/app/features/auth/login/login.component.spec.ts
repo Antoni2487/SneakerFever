@@ -65,9 +65,9 @@ describe('LoginComponent', () => {
     escribir('usuario', 'admin');
     escribir('clave', 'admin123');
     await enviar();
-    backend.expectOne('/api/auth/login').flush({ success: true, accessToken: 't', usuario: usuarioCon('VENTAS') });
+    backend.expectOne('/api/auth/login').flush({ success: true, accessToken: 't', usuario: usuarioCon('CATEGORIAS') });
     await fixture.whenStable();
-    expect(navegar).toHaveBeenCalledWith('/ventas');
+    expect(navegar).toHaveBeenCalledWith('/categorias');
   });
 
   it('login correcto respeta ?redirect=', async () => {
