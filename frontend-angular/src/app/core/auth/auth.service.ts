@@ -4,9 +4,17 @@ import { Observable, catchError, finalize, firstValueFrom, map, of, shareReplay,
 import { ApiEnvelope } from '../http/api.types';
 import { Opcion, Usuario } from '../../shared/models/usuario';
 
-/** Rutas del panel implementadas en Angular (el resto queda para la semana 18). */
-// Solo los módulos ya migrados a Angular; los demás se agregan al implementarlos.
-export const RUTAS_IMPLEMENTADAS = ['/categorias'];
+/**
+ * Módulos del panel ya implementados en Angular: permiso → ruta de la SPA.
+ * El menú se arma por permiso (estable) y no por la ruta guardada en la BD,
+ * que en algunos módulos viene como "/usuarios/listar" del panel anterior.
+ */
+export const MODULOS_IMPLEMENTADOS: Record<string, string> = {
+  CATEGORIAS: '/categorias',
+  PRODUCTOS: '/productos',
+  USUARIOS: '/usuarios',
+  PERFILES: '/perfiles',
+};
 
 interface RespuestaToken extends ApiEnvelope {
   accessToken?: string;
@@ -94,7 +102,9 @@ export class AuthService {
   }
 
   opcionesMenu(): Opcion[] {
-    return this.opciones().filter((o) => RUTAS_IMPLEMENTADAS.includes(o.ruta));
+    return this.opciones()
+      .filter((o) => !!o.permiso && o.permiso in MODULOS_IMPLEMENTADOS)
+      .map((o) => ({ ...o, ruta: MODULOS_IMPLEMENTADOS[o.permiso as string] }));
   }
 
   rutaInicial(): string {

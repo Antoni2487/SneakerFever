@@ -1,0 +1,104 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Productos</h1>
+      <p class="text-muted">Catálogo e inventario de la tienda</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="nuevo()"><i class="bi bi-plus-lg"></i> Nuevo producto</button>
+  </header>
+
+  <div class="card">
+    <div class="toolbar">
+      <input class="input buscar" type="search" placeholder="Buscar por nombre..." aria-label="Buscar producto"
+        (input)="buscar($any($event.target).value)" />
+    </div>
+
+    @if (errorCarga(); as mensaje) {
+      <div class="alert alert-error" role="alert">
+        <i class="bi bi-exclamation-circle"></i> {{ mensaje }}
+        <button type="button" class="btn btn-ghost btn-icon" (click)="cargar()">Reintentar</button>
+      </div>
+    } @else {
+      <div class="table-wrapper" [class.cargando]="cargando()">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Imagen</th>
+              <th>Nombre</th>
+              <th>Categoría / Marca</th>
+              <th class="num">Precio</th>
+              <th class="num">Stock</th>
+              <th>Género</th>
+              <th>Estado</th>
+              <th class="acciones">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of pagina().data; track p.id) {
+              <tr [class.inactivo]="p.estado !== 1">
+                <td>
+                  @if (p.imagen) {
+                    <img class="miniatura" [src]="p.imagen" [alt]="p.nombre" loading="lazy" />
+                  } @else {
+                    <span class="miniatura vacia"><i class="bi bi-image"></i></span>
+                  }
+                </td>
+                <td class="nombre">
+                  {{ p.nombre }}
+                  @if (p.destacado) {
+                    <i class="bi bi-star-fill destacado" title="Destacado"></i>
+                  }
+                </td>
+                <td>
+                  {{ p.category?.nombre ?? '—' }}<br />
+                  <small class="text-muted">{{ p.brand?.nombre ?? '—' }}</small>
+                </td>
+                <td class="num">
+                  @if (p.descuento) {
+                    <s class="text-muted">S/ {{ p.precio | number: '1.2-2' }}</s><br />
+                    <strong>S/ {{ precioFinal(p) | number: '1.2-2' }}</strong>
+                    <span class="badge badge-danger">-{{ p.descuento | number: '1.0-0' }}%</span>
+                  } @else {
+                    S/ {{ p.precio | number: '1.2-2' }}
+                  }
+                </td>
+                <td class="num">
+                  <span [class.stock-bajo]="p.stock <= p.stockMinimo" [title]="'Mínimo: ' + p.stockMinimo">{{ p.stock }}</span>
+                </td>
+                <td>{{ p.genero === 'HOMBRE' ? 'Hombre' : 'Mujer' }}</td>
+                <td>
+                  <span class="badge" [class.badge-success]="p.estado === 1" [class.badge-muted]="p.estado !== 1">
+                    {{ p.estado === 1 ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </td>
+                <td class="acciones">
+                  <button type="button" class="btn btn-ghost btn-icon" title="Editar" (click)="editar(p)"><i class="bi bi-pencil"></i></button>
+                  <button type="button" class="btn btn-ghost btn-icon" [title]="p.estado === 1 ? 'Desactivar' : 'Activar'" (click)="cambiarEstado(p)">
+                    <i class="bi" [class.bi-toggle-on]="p.estado === 1" [class.bi-toggle-off]="p.estado !== 1"></i>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-icon text-danger" title="Eliminar" (click)="aEliminar.set(p)"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="8" class="empty">
+                  {{ cargando() ? 'Cargando productos...' : q() ? 'Ningún producto coincide con la búsqueda.' : 'Aún no hay productos.' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-paginator [page]="pagina().page" [totalPages]="pagina().totalPages" [totalElements]="pagina().totalElements"
+        (pageChange)="cargar($event)" />
+    }
+  </div>
+</section>
+
+<app-producto-form [open]="formAbierto()" [producto]="enEdicion()" [categorias]="categorias()" [marcas]="marcas()"
+  (saved)="alGuardar()" (closed)="formAbierto.set(false)" />
+
+<app-confirm-dialog [open]="!!aEliminar()" title="Eliminar producto"
+  [message]="'¿Eliminar el producto «' + (aEliminar()?.nombre ?? '') + '»? Dejará de mostrarse en el catálogo.'"
+  confirmText="Eliminar" [danger]="true" [busy]="eliminando()"
+  (confirmed)="confirmarEliminar()" (cancelled)="aEliminar.set(null)" />

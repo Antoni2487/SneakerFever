@@ -1,0 +1,53 @@
+@use 'variables' as *;
+
+.buscar {
+  max-width: 320px;
+}
+
+.table-wrapper.cargando {
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.miniatura {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius;
+  object-fit: cover;
+  background: $color-bg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &.vacia {
+    color: $color-muted;
+  }
+}
+
+.nombre {
+  font-weight: 600;
+}
+
+.destacado {
+  color: $color-warning;
+  margin-left: $space-1;
+}
+
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.stock-bajo {
+  color: $color-danger;
+  font-weight: 700;
+}
+
+.acciones {
+  text-align: right;
+  white-space: nowrap;
+}
+
+tr.inactivo td {
+  opacity: 0.6;
+}

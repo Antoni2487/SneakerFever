@@ -26,6 +26,24 @@ export const routes: Routes = [
         loadChildren: () => import('./features/categorias/categorias.routes').then((m) => m.CATEGORIAS_ROUTES),
       },
       {
+        path: 'productos',
+        canActivate: [permisoGuard],
+        data: { permiso: 'PRODUCTOS' },
+        loadChildren: () => import('./features/productos/productos.routes').then((m) => m.PRODUCTOS_ROUTES),
+      },
+      {
+        path: 'usuarios',
+        canActivate: [permisoGuard],
+        data: { permiso: 'USUARIOS' },
+        loadChildren: () => import('./features/seguridad/seguridad.routes').then((m) => m.USUARIOS_ROUTES),
+      },
+      {
+        path: 'perfiles',
+        canActivate: [permisoGuard],
+        data: { permiso: 'PERFILES' },
+        loadChildren: () => import('./features/seguridad/seguridad.routes').then((m) => m.PERFILES_ROUTES),
+      },
+      {
         path: '403',
         title: 'Acceso restringido · SneakerFever',
         loadComponent: () => import('./features/errors/forbidden/forbidden.component').then((m) => m.ForbiddenComponent),

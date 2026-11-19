@@ -16,7 +16,7 @@ import { Opcion } from '../../../shared/models/usuario';
         <p class="titulo">Gestión</p>
         @for (op of opciones(); track op.id) {
           <a [routerLink]="op.ruta" routerLinkActive="activo" (click)="navegado.emit()">
-            <i class="bi" [class]="'bi bi-' + (op.icono || 'circle')"></i>
+            <i class="bi" [class]="'bi ' + icono(op.icono)"></i>
             {{ op.nombre }}
           </a>
         } @empty {
@@ -32,4 +32,10 @@ export class SidebarComponent {
   readonly abierto = input(false);
   /** Avisa que se eligió una opción, para cerrar el menú en móvil. */
   readonly navegado = output<void>();
+
+  /** La BD guarda el ícono como "grid" o "bi-grid"; ambos se normalizan a "bi-grid". */
+  icono(nombre: string | null): string {
+    if (!nombre) return 'bi-circle';
+    return nombre.startsWith('bi-') ? nombre : `bi-${nombre}`;
+  }
 }

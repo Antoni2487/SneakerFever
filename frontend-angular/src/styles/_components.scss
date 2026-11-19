@@ -208,3 +208,17 @@
 .text-danger {
   color: $color-danger;
 }
+
+// Casilla con texto (checkbox de formularios).
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $font-size-sm;
+  cursor: pointer;
+  user-select: none;
+}
+
+select.input {
+  appearance: auto;
+}
