@@ -4,6 +4,7 @@ import { ApiError } from '../../../core/http/api-error';
 import { ToastService } from '../../../core/ui/toast.service';
 import { FieldErrorComponent } from '../../../shared/components/field-error/field-error.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { sinEspaciosEnBlanco } from '../../../shared/forms/validators';
 import { applyServerErrors } from '../../../shared/forms/server-errors';
 import { Opcion, Perfil } from '../../../shared/models/usuario';
 import { PerfilRequest, SeguridadService } from '../seguridad.service';
@@ -78,7 +79,7 @@ export class PerfilFormComponent {
   protected readonly sinPermisos = signal(false);
 
   readonly form = inject(FormBuilder).nonNullable.group({
-    nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
+    nombre: ['', [Validators.required, sinEspaciosEnBlanco, Validators.minLength(3), Validators.maxLength(50)]],
     descripcion: ['', [Validators.maxLength(255)]],
   });
 

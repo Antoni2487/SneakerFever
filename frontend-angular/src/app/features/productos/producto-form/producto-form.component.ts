@@ -4,6 +4,7 @@ import { ApiError } from '../../../core/http/api-error';
 import { ToastService } from '../../../core/ui/toast.service';
 import { FieldErrorComponent } from '../../../shared/components/field-error/field-error.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { entero, maxDecimales, sinEspaciosEnBlanco, urlImagen } from '../../../shared/forms/validators';
 import { applyServerErrors } from '../../../shared/forms/server-errors';
 import { Categoria } from '../../../shared/models/categoria';
 import { Genero, Marca, Producto, ProductoRequest } from '../../../shared/models/producto';
@@ -33,13 +34,13 @@ export class ProductoFormComponent {
   protected readonly error = signal<string | null>(null);
 
   readonly form = inject(FormBuilder).group({
-    nombre: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(200)]],
+    nombre: ['', [Validators.required, sinEspaciosEnBlanco, Validators.minLength(2), Validators.maxLength(200)]],
     descripcion: ['', [Validators.maxLength(1000)]],
-    imagen: ['', [Validators.maxLength(500)]],
-    precio: [null as number | null, [Validators.required, Validators.min(0.01)]],
-    descuento: [null as number | null, [Validators.min(0), Validators.max(100)]],
-    stock: [0 as number | null, [Validators.required, Validators.min(0)]],
-    stockMinimo: [5 as number | null, [Validators.required, Validators.min(0)]],
+    imagen: ['', [Validators.maxLength(500), urlImagen]],
+    precio: [null as number | null, [Validators.required, Validators.min(0.01), Validators.max(99999.99), maxDecimales(2)]],
+    descuento: [null as number | null, [Validators.min(0), Validators.max(100), maxDecimales(2)]],
+    stock: [0 as number | null, [Validators.required, Validators.min(0), entero]],
+    stockMinimo: [5 as number | null, [Validators.required, Validators.min(0), entero]],
     genero: ['' as Genero | '', [Validators.required]],
     categoryId: [null as number | null, [Validators.required]],
     brandId: [null as number | null, [Validators.required]],

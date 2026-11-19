@@ -4,6 +4,7 @@ import { ApiError } from '../../../core/http/api-error';
 import { ToastService } from '../../../core/ui/toast.service';
 import { FieldErrorComponent } from '../../../shared/components/field-error/field-error.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { nombreUsuario, sinEspacios, sinEspaciosEnBlanco } from '../../../shared/forms/validators';
 import { applyServerErrors } from '../../../shared/forms/server-errors';
 import { Perfil, Usuario } from '../../../shared/models/usuario';
 import { SeguridadService, UsuarioRequest } from '../seguridad.service';
@@ -77,10 +78,10 @@ export class UsuarioFormComponent {
   protected readonly error = signal<string | null>(null);
 
   readonly form = inject(FormBuilder).group({
-    nombre: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
-    usuario: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
-    correo: ['', [Validators.required, Validators.email]],
-    clave: ['', [Validators.minLength(6)]],
+    nombre: ['', [Validators.required, sinEspaciosEnBlanco, Validators.minLength(2), Validators.maxLength(100)]],
+    usuario: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50), nombreUsuario]],
+    correo: ['', [Validators.required, Validators.email, Validators.maxLength(100)]],
+    clave: ['', [Validators.minLength(6), sinEspacios]],
     perfilId: [null as number | null, [Validators.required]],
     estado: [true],
   });
@@ -91,7 +92,7 @@ export class UsuarioFormComponent {
       const u = this.usuario();
       // La contraseña solo es obligatoria al crear.
       const clave = this.form.controls.clave;
-      clave.setValidators(u ? [Validators.minLength(6)] : [Validators.required, Validators.minLength(6)]);
+      clave.setValidators(u ? [Validators.minLength(6), sinEspacios] : [Validators.required, Validators.minLength(6), sinEspacios]);
       this.form.reset({
         nombre: u?.nombre ?? '',
         usuario: u?.usuario ?? '',

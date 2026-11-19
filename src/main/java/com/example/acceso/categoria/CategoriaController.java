@@ -107,7 +107,7 @@ public class CategoriaController {
         try {
             // Validar duplicados
             if (categoryService.existeCategoria(request.getNombre())) {
-                return ApiResponses.error("Ya existe una categoría con ese nombre");
+                return ApiResponses.error("Ya existe una categoría con ese nombre", HttpStatus.CONFLICT);
             }
 
             Categoria nuevaCategoria = categoryService.guardarCategoria(request.toEntity());
@@ -120,7 +120,7 @@ public class CategoriaController {
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
 
         } catch (CategoriaService.CategoriaException e) {
-            return ApiResponses.error(ApiResponses.mensajeSeguro(e));
+            return ApiResponses.error(ApiResponses.mensajeSeguro(e), HttpStatus.BAD_REQUEST);
         } catch (Exception e) {
             return ApiResponses.error("Error al crear la categoría: " + ApiResponses.mensajeSeguro(e));
         }
@@ -142,12 +142,12 @@ public class CategoriaController {
         try {
             // Verificar que la categoría existe
             if (!categoryService.obtenerCategoriaPorId(id).isPresent()) {
-                return ApiResponses.error("Categoría no encontrada");
+                return ApiResponses.error("Categoría no encontrada", HttpStatus.NOT_FOUND);
             }
 
             // Validar duplicados (excluyendo la actual)
             if (categoryService.existeCategoriaParaActualizar(request.getNombre(), id)) {
-                return ApiResponses.error("Ya existe otra categoría con ese nombre");
+                return ApiResponses.error("Ya existe otra categoría con ese nombre", HttpStatus.CONFLICT);
             }
 
             Categoria categoria = request.toEntity();
@@ -162,7 +162,7 @@ public class CategoriaController {
             return ResponseEntity.ok(response);
 
         } catch (CategoriaService.CategoriaException e) {
-            return ApiResponses.error(ApiResponses.mensajeSeguro(e));
+            return ApiResponses.error(ApiResponses.mensajeSeguro(e), HttpStatus.BAD_REQUEST);
         } catch (Exception e) {
             return ApiResponses.error("Error al actualizar la categoría: " + ApiResponses.mensajeSeguro(e));
         }
@@ -183,7 +183,7 @@ public class CategoriaController {
             return ResponseEntity.ok(response);
 
         } catch (CategoriaService.CategoriaException e) {
-            return ApiResponses.error(ApiResponses.mensajeSeguro(e));
+            return ApiResponses.error(ApiResponses.mensajeSeguro(e), HttpStatus.BAD_REQUEST);
         } catch (Exception e) {
             return ApiResponses.error("Error al eliminar la categoría: " + ApiResponses.mensajeSeguro(e));
         }
@@ -204,7 +204,7 @@ public class CategoriaController {
                 response.put("data", CategoriaResponse.from(categoria.get()));
                 return ResponseEntity.ok(response);
             } else {
-                return ApiResponses.error("Categoría no encontrada");
+                return ApiResponses.error("Categoría no encontrada", HttpStatus.NOT_FOUND);
             }
 
         } catch (Exception e) {

@@ -4,6 +4,7 @@ import { ApiError } from '../../../core/http/api-error';
 import { ToastService } from '../../../core/ui/toast.service';
 import { FieldErrorComponent } from '../../../shared/components/field-error/field-error.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { sinEspaciosEnBlanco } from '../../../shared/forms/validators';
 import { applyServerErrors } from '../../../shared/forms/server-errors';
 import { Categoria, CategoriaRequest } from '../../../shared/models/categoria';
 import { CategoriaService } from '../categoria.service';
@@ -67,7 +68,7 @@ export class CategoriaFormComponent {
   protected readonly error = signal<string | null>(null);
 
   readonly form = inject(FormBuilder).nonNullable.group({
-    nombre: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
+    nombre: ['', [Validators.required, sinEspaciosEnBlanco, Validators.minLength(2), Validators.maxLength(100)]],
     descripcion: ['', [Validators.maxLength(500)]],
   });
 

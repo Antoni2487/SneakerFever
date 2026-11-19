@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ApiError } from '../../../core/http/api-error';
+import { sinEspaciosEnBlanco } from '../../../shared/forms/validators';
 import { FieldErrorComponent } from '../../../shared/components/field-error/field-error.component';
 
 @Component({
@@ -23,7 +24,7 @@ export class LoginComponent {
   protected readonly verClave = signal(false);
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
-    usuario: ['', [Validators.required, Validators.maxLength(50)]],
+    usuario: ['', [Validators.required, sinEspaciosEnBlanco, Validators.maxLength(50)]],
     clave: ['', [Validators.required, Validators.maxLength(100)]],
   });
 
