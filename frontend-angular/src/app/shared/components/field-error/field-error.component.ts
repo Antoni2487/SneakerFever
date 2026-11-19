@@ -24,6 +24,7 @@ export class FieldErrorComponent {
     if (e['maxlength']) return `Máximo ${e['maxlength'].requiredLength} caracteres`;
     if (e['min']) return `Debe ser mayor o igual a ${e['min'].min}`;
     if (e['max']) return `Debe ser menor o igual a ${e['max'].max}`;
+    if (e['email']) return 'Ingresa un correo válido (ej. nombre@dominio.com)';
     if (e['pattern']) return 'Formato no válido';
     const propio = Object.values(e).find((v) => typeof v === 'string');
     return (propio as string | undefined) ?? 'Valor no válido';
