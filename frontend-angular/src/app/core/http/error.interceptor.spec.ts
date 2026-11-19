@@ -60,6 +60,11 @@ describe('errorInterceptor', () => {
     expect(e.message).toBe('No tienes permiso para realizar esta acción');
   });
 
+  it('500 sin JSON (proxy sin backend) avisa que el backend no responde', async () => {
+    const e = await capturar((r) => r.flush('', { status: 500, statusText: 'Internal Server Error' }));
+    expect(e.message).toBe('El backend no responde (500). ¿Está levantado?');
+  });
+
   it("500 con 'No message available' usa el texto por código", async () => {
     const e = await capturar((r) =>
       r.flush({ message: 'No message available' }, { status: 500, statusText: 'Server Error' }),

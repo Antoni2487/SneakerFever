@@ -9,7 +9,11 @@ function esEnvoltura(body: unknown): body is ApiEnvelope {
 
 /** Usa el mensaje del backend si es útil; si no, uno según el código HTTP. */
 function aApiError(status: number, body: unknown): ApiError {
-  if (status === 0 || !esEnvoltura(body)) {
+  if (status === 0) return new ApiError(mensajePorEstado(0), 0);
+  if (!esEnvoltura(body)) {
+    // Un 5xx sin JSON no lo generó Spring (siempre responde JSON): es el proxy
+    // de desarrollo o nginx avisando que no alcanzó al backend.
+    if (status >= 500) return new ApiError(`El backend no responde (${status}). ¿Está levantado?`, status);
     return new ApiError(mensajePorEstado(status), status);
   }
   const mensaje =
