@@ -1,0 +1,50 @@
+import { Component, inject, input, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { AuthService } from '../../../core/auth/auth.service';
+import { ApiError } from '../../../core/http/api-error';
+import { sinEspaciosEnBlanco } from '../../../shared/forms/validators';
+import { FieldErrorComponent } from '../../../shared/components/field-error/field-error.component';
+
+@Component({
+  selector: 'app-login',
+  imports: [ReactiveFormsModule, FieldErrorComponent],
+  templateUrl: './login.component.html',
+  styleUrl: './login.component.scss',
+})
+export class LoginComponent {
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  /** Ruta a la que volver tras iniciar sesión (?redirect=, lo pone authGuard). */
+  readonly redirect = input<string>();
+
+  protected readonly enviando = signal(false);
+  protected readonly error = signal<string | null>(null);
+  protected readonly verClave = signal(false);
+
+  protected readonly form = inject(FormBuilder).nonNullable.group({
+    usuario: ['', [Validators.required, sinEspaciosEnBlanco, Validators.maxLength(50)]],
+    clave: ['', [Validators.required, Validators.maxLength(100)]],
+  });
+
+  ingresar(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.enviando.set(true);
+    this.error.set(null);
+    const { usuario, clave } = this.form.getRawValue();
+    this.auth.login(usuario.trim(), clave).subscribe({
+      next: () => {
+        this.enviando.set(false);
+        this.router.navigateByUrl(this.redirect() || this.auth.rutaInicial());
+      },
+      error: (e: unknown) => {
+        this.enviando.set(false);
+        this.error.set(e instanceof ApiError ? e.message : 'No se pudo iniciar sesión');
+      },
+    });
+  }
+}

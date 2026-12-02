@@ -1,0 +1,78 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Clientes</h1>
+      <p class="text-muted">Personas y empresas que compran en la tienda</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="nuevo()"><i class="bi bi-plus-lg"></i> Nuevo cliente</button>
+  </header>
+
+  <div class="card">
+    <div class="toolbar">
+      <input class="input buscar" type="search" placeholder="Buscar por nombre o documento..." aria-label="Buscar cliente"
+        (input)="buscar($any($event.target).value)" />
+    </div>
+
+    @if (errorCarga(); as mensaje) {
+      <div class="alert alert-error" role="alert">
+        <i class="bi bi-exclamation-circle"></i> {{ mensaje }}
+        <button type="button" class="btn btn-ghost btn-icon" (click)="cargar()">Reintentar</button>
+      </div>
+    } @else {
+      <div class="table-wrapper" [class.cargando]="cargando()">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Nombre / razón social</th>
+              <th>Teléfono</th>
+              <th>Correo</th>
+              <th>Estado</th>
+              <th class="acciones">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of pagina().data; track c.id) {
+              <tr [class.inactivo]="c.estado !== 1">
+                <td>
+                  {{ c.documento }}
+                  <small class="text-muted">{{ c.documento.length === 11 ? 'RUC' : 'DNI' }}</small>
+                </td>
+                <td class="nombre">{{ c.nombre }}</td>
+                <td>{{ c.telefono }}</td>
+                <td class="text-muted">{{ c.correo || '—' }}</td>
+                <td>
+                  <span class="badge" [class.badge-success]="c.estado === 1" [class.badge-muted]="c.estado !== 1">
+                    {{ c.estado === 1 ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </td>
+                <td class="acciones">
+                  <button type="button" class="btn btn-ghost btn-icon" title="Editar" (click)="editar(c)"><i class="bi bi-pencil"></i></button>
+                  <button type="button" class="btn btn-ghost btn-icon" [title]="c.estado === 1 ? 'Desactivar' : 'Activar'" (click)="cambiarEstado(c)">
+                    <i class="bi" [class.bi-toggle-on]="c.estado === 1" [class.bi-toggle-off]="c.estado !== 1"></i>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-icon text-danger" title="Eliminar" (click)="aEliminar.set(c)"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="empty">
+                  {{ cargando() ? 'Cargando clientes...' : q() ? 'Ningún cliente coincide con la búsqueda.' : 'Aún no hay clientes.' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-paginator [page]="pagina().page" [totalPages]="pagina().totalPages" [totalElements]="pagina().totalElements"
+        (pageChange)="cargar($event)" />
+    }
+  </div>
+</section>
+
+<app-cliente-form [open]="formAbierto()" [cliente]="enEdicion()" (saved)="alGuardar()" (closed)="formAbierto.set(false)" />
+
+<app-confirm-dialog [open]="!!aEliminar()" title="Eliminar cliente"
+  [message]="'¿Eliminar al cliente «' + (aEliminar()?.nombre ?? '') + '»?'"
+  confirmText="Eliminar" [danger]="true" [busy]="eliminando()"
+  (confirmed)="confirmarEliminar()" (cancelled)="aEliminar.set(null)" />

@@ -1,0 +1,20 @@
+@use 'variables' as *;
+
+.paginator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+
+  .info {
+    color: $color-muted;
+    font-size: $font-size-sm;
+  }
+
+  .acciones {
+    display: flex;
+    gap: $space-2;
+  }
+}

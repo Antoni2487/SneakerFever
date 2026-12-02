@@ -306,7 +306,7 @@ public class ProductoController {
 
         try {
             if (productService.existeProducto(request.getNombre())) {
-                return ApiResponses.error("Ya existe un producto con ese nombre");
+                return ApiResponses.error("Ya existe un producto con ese nombre", HttpStatus.CONFLICT);
             }
 
             Producto nuevoProducto = productService.guardarProducto(request);
@@ -319,7 +319,7 @@ public class ProductoController {
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
 
         } catch (ProductoService.ProductoException e) {
-            return ApiResponses.error(ApiResponses.mensajeSeguro(e));
+            return ApiResponses.error(ApiResponses.mensajeSeguro(e), HttpStatus.BAD_REQUEST);
         } catch (Exception e) {
             return ApiResponses.error("Error al crear el producto: " + ApiResponses.mensajeSeguro(e));
         }
@@ -340,11 +340,11 @@ public class ProductoController {
 
         try {
             if (productService.obtenerProductoPorId(id).isEmpty()) {
-                return ApiResponses.error("Producto no encontrado");
+                return ApiResponses.error("Producto no encontrado", HttpStatus.NOT_FOUND);
             }
 
             if (productService.existeProductoParaActualizar(request.getNombre(), id)) {
-                return ApiResponses.error("Ya existe otro producto con ese nombre");
+                return ApiResponses.error("Ya existe otro producto con ese nombre", HttpStatus.CONFLICT);
             }
 
             request.setId(id);
@@ -358,7 +358,7 @@ public class ProductoController {
             return ResponseEntity.ok(response);
 
         } catch (ProductoService.ProductoException e) {
-            return ApiResponses.error(ApiResponses.mensajeSeguro(e));
+            return ApiResponses.error(ApiResponses.mensajeSeguro(e), HttpStatus.BAD_REQUEST);
         } catch (Exception e) {
             return ApiResponses.error("Error al actualizar el producto: " + ApiResponses.mensajeSeguro(e));
         }
@@ -379,7 +379,7 @@ public class ProductoController {
             return ResponseEntity.ok(response);
 
         } catch (ProductoService.ProductoException e) {
-            return ApiResponses.error(ApiResponses.mensajeSeguro(e));
+            return ApiResponses.error(ApiResponses.mensajeSeguro(e), HttpStatus.BAD_REQUEST);
         } catch (Exception e) {
             return ApiResponses.error("Error al eliminar el producto: " + ApiResponses.mensajeSeguro(e));
         }
@@ -400,7 +400,7 @@ public class ProductoController {
                 response.put("data", ProductoResponse.from(producto.get()));
                 return ResponseEntity.ok(response);
             } else {
-                return ApiResponses.error("Producto no encontrado");
+                return ApiResponses.error("Producto no encontrado", HttpStatus.NOT_FOUND);
             }
 
         } catch (Exception e) {
@@ -423,7 +423,7 @@ public class ProductoController {
                 response.put("data", ProductoResponse.from(producto.get()));
                 return ResponseEntity.ok(response);
             } else {
-                return ApiResponses.error("Producto no encontrado");
+                return ApiResponses.error("Producto no encontrado", HttpStatus.NOT_FOUND);
             }
 
         } catch (Exception e) {
