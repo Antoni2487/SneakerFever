@@ -38,6 +38,8 @@ services:
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: ""
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      # Fechas de ventas y movimientos en hora de Perú (el contenedor viene en UTC).
+      TZ: America/Lima
       JWT_SECRET: ${JWT_SECRET:-}
       # http://localhost no es HTTPS: con true el navegador no enviaría la cookie.
       JWT_COOKIE_SECURE: ${JWT_COOKIE_SECURE:-false}

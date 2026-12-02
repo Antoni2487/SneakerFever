@@ -42,5 +42,9 @@
   "/admin/api": {
     "target": "http://localhost:8082",
     "secure": false
+  },
+  "/inventario/api": {
+    "target": "http://localhost:8082",
+    "secure": false
   }
 }

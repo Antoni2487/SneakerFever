@@ -16,6 +16,7 @@ export const MODULOS_IMPLEMENTADOS: Record<string, string> = {
   PRODUCTOS: '/productos',
   CLIENTES: '/clientes',
   VENTAS: '/ventas',
+  INVENTARIO: '/inventario',
   USUARIOS: '/usuarios',
   PERFILES: '/perfiles',
 };
