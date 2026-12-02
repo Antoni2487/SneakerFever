@@ -1,0 +1,104 @@
+@use 'variables' as *;
+
+.paso {
+  margin-bottom: $space-4;
+  padding-bottom: $space-4;
+  border-bottom: 1px solid $color-border;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    margin: 0 0 $space-2;
+    font-size: $font-size-base;
+
+    span {
+      display: inline-grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      background: $color-primary;
+      color: #fff;
+      font-size: $font-size-sm;
+    }
+  }
+}
+
+.fila {
+  display: flex;
+  gap: $space-2;
+
+  .input {
+    flex: 1;
+  }
+
+  .serie {
+    max-width: 8rem;
+    background: $color-bg;
+  }
+}
+
+.mensaje,
+.cliente {
+  margin: $space-2 0 0;
+}
+
+.catalogo {
+  list-style: none;
+  margin: $space-2 0;
+  padding: 0;
+  max-height: 14rem;
+  overflow-y: auto;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-1 $space-3;
+
+    &:nth-child(even) {
+      background: $color-bg;
+    }
+  }
+}
+
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cantidad {
+  width: 5rem;
+  text-align: right;
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $space-4;
+  border-bottom: none;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    font-size: $font-size-sm;
+  }
+
+  .dscto {
+    width: 7rem;
+  }
+
+  .obs {
+    flex: 1;
+  }
+
+  .total {
+    margin: 0 0 0 auto;
+    font-size: $font-size-lg;
+  }
+}

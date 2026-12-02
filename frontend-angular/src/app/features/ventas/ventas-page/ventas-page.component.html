@@ -1,0 +1,77 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Ventas</h1>
+      <p class="text-muted">Comprobantes emitidos y registro de ventas</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="nuevaAbierta.set(true)"><i class="bi bi-plus-lg"></i> Nueva venta</button>
+  </header>
+
+  <div class="card">
+    <div class="toolbar">
+      <input class="input buscar" type="search" placeholder="Buscar por cliente, documento o comprobante..." aria-label="Buscar venta"
+        (input)="buscar($any($event.target).value)" />
+    </div>
+
+    @if (errorCarga(); as mensaje) {
+      <div class="alert alert-error" role="alert">
+        <i class="bi bi-exclamation-circle"></i> {{ mensaje }}
+        <button type="button" class="btn btn-ghost btn-icon" (click)="cargar()">Reintentar</button>
+      </div>
+    } @else {
+      <div class="table-wrapper" [class.cargando]="cargando()">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Comprobante</th>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>Pago</th>
+              <th class="num">Total</th>
+              <th>Estado</th>
+              <th class="acciones">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (v of pagina().data; track v.id) {
+              <tr [class.anulada]="v.estado === 'ANULADA'">
+                <td class="comprobante">{{ v.comprobante_completo }}</td>
+                <td>{{ v.fecha_creacion | date: 'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ v.cliente_nombre }}<br /><small class="text-muted">{{ v.cliente_documento }}</small></td>
+                <td>{{ v.forma_pago === 'CONTADO' ? 'Contado' : 'Crédito' }}</td>
+                <td class="num">S/ {{ v.total | number: '1.2-2' }}</td>
+                <td>
+                  <span class="badge" [class.badge-success]="v.estado === 'PAGADA'" [class.badge-primary]="v.estado === 'PENDIENTE'"
+                    [class.badge-danger]="v.estado === 'ANULADA'">{{ v.estado }}</span>
+                </td>
+                <td class="acciones">
+                  <button type="button" class="btn btn-ghost btn-icon" title="Ver detalle" (click)="verDetalle(v)"><i class="bi bi-eye"></i></button>
+                  @if (v.estado !== 'ANULADA') {
+                    <button type="button" class="btn btn-ghost btn-icon text-danger" title="Anular" (click)="aAnular.set(v)"><i class="bi bi-x-circle"></i></button>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="empty">
+                  {{ cargando() ? 'Cargando ventas...' : q() ? 'Ninguna venta coincide con la búsqueda.' : 'Aún no hay ventas.' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-paginator [page]="pagina().page" [totalPages]="pagina().totalPages" [totalElements]="pagina().totalElements"
+        (pageChange)="cargar($event)" />
+    }
+  </div>
+</section>
+
+<app-nueva-venta [open]="nuevaAbierta()" (saved)="alRegistrar()" (closed)="nuevaAbierta.set(false)" />
+
+<app-venta-detalle [venta]="detalle()" (closed)="detalle.set(null)" />
+
+<app-confirm-dialog [open]="!!aAnular()" title="Anular venta"
+  [message]="'¿Anular la venta ' + (aAnular()?.comprobante_completo ?? '') + '? El stock de sus productos se devolverá al inventario.'"
+  confirmText="Anular" [danger]="true" [busy]="anulando()"
+  (confirmed)="confirmarAnular()" (cancelled)="aAnular.set(null)" />

@@ -40,3 +40,13 @@ export const urlImagen: ValidatorFn = (c: AbstractControl): ValidationErrors | n
 /** Contraseña sin espacios. */
 export const sinEspacios: ValidatorFn = (c: AbstractControl): ValidationErrors | null =>
   vacio(c.value) || !/\s/.test(c.value) ? null : { espacios: 'No puede contener espacios' };
+
+/** DNI (8 dígitos) o RUC (11 dígitos), igual que ClienteRequest.java. */
+export const documentoIdentidad: ValidatorFn = (c: AbstractControl): ValidationErrors | null =>
+  vacio(c.value) || /^(\d{8}|\d{11})$/.test(String(c.value).trim())
+    ? null
+    : { documento: 'Debe ser un DNI (8 dígitos) o RUC (11 dígitos)' };
+
+/** Teléfono peruano de 9 dígitos. */
+export const telefono: ValidatorFn = (c: AbstractControl): ValidationErrors | null =>
+  vacio(c.value) || /^\d{9}$/.test(String(c.value).trim()) ? null : { telefono: 'El teléfono debe tener 9 dígitos' };

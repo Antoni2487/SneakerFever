@@ -2,12 +2,9 @@ import { Categoria } from './categoria';
 
 export type Genero = 'HOMBRE' | 'MUJER';
 
-/** Marca (marca/MarcaResponse.java), solo los campos que usa el panel. */
-export interface Marca {
-  id: number;
-  nombre: string;
-  estado?: number;
-}
+import { Marca } from './marca';
+
+export type { Marca };
 
 /** Producto tal como lo devuelve producto/ProductoResponse.java. estado: 1 activo, 0 inactivo. */
 export interface Producto {

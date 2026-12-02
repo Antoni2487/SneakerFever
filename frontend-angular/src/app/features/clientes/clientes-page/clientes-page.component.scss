@@ -1,0 +1,23 @@
+@use 'variables' as *;
+
+.buscar {
+  max-width: 320px;
+}
+
+.table-wrapper.cargando {
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.nombre {
+  font-weight: 600;
+}
+
+.acciones {
+  text-align: right;
+  white-space: nowrap;
+}
+
+tr.inactivo td {
+  opacity: 0.6;
+}

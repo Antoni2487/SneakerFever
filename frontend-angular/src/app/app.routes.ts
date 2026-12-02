@@ -32,6 +32,24 @@ export const routes: Routes = [
         loadChildren: () => import('./features/productos/productos.routes').then((m) => m.PRODUCTOS_ROUTES),
       },
       {
+        path: 'marcas',
+        canActivate: [permisoGuard],
+        data: { permiso: 'MARCAS' },
+        loadChildren: () => import('./features/marcas/marcas.routes').then((m) => m.MARCAS_ROUTES),
+      },
+      {
+        path: 'clientes',
+        canActivate: [permisoGuard],
+        data: { permiso: 'CLIENTES' },
+        loadChildren: () => import('./features/clientes/clientes.routes').then((m) => m.CLIENTES_ROUTES),
+      },
+      {
+        path: 'ventas',
+        canActivate: [permisoGuard],
+        data: { permiso: 'VENTAS' },
+        loadChildren: () => import('./features/ventas/ventas.routes').then((m) => m.VENTAS_ROUTES),
+      },
+      {
         path: 'usuarios',
         canActivate: [permisoGuard],
         data: { permiso: 'USUARIOS' },

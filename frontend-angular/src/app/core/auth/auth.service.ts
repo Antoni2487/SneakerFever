@@ -11,7 +11,10 @@ import { Opcion, Usuario } from '../../shared/models/usuario';
  */
 export const MODULOS_IMPLEMENTADOS: Record<string, string> = {
   CATEGORIAS: '/categorias',
+  MARCAS: '/marcas',
   PRODUCTOS: '/productos',
+  CLIENTES: '/clientes',
+  VENTAS: '/ventas',
   USUARIOS: '/usuarios',
   PERFILES: '/perfiles',
 };

@@ -73,15 +73,16 @@ describe('AuthService', () => {
   });
 
   it('tienePermiso, opcionesMenu y rutaInicial leen las opciones del perfil', () => {
-    auth.establecerSesion('tok', usuarioCon('CLIENTES', 'CATEGORIAS', 'VENTAS'));
+    auth.establecerSesion('tok', usuarioCon('PERSONALIZACION', 'CATEGORIAS', 'VENTAS'));
     expect(auth.tienePermiso('VENTAS')).toBe(true);
     expect(auth.tienePermiso('USUARIOS')).toBe(false);
-    expect(auth.opcionesMenu().map((o) => o.ruta)).toEqual(['/categorias']);
+    // PERSONALIZACION no está migrado a Angular: no aparece en el menú.
+    expect(auth.opcionesMenu().map((o) => o.ruta)).toEqual(['/categorias', '/ventas']);
     expect(auth.rutaInicial()).toBe('/categorias');
   });
 
   it('rutaInicial sin opciones implementadas va a /403', () => {
-    auth.establecerSesion('tok', usuarioCon('CLIENTES'));
+    auth.establecerSesion('tok', usuarioCon('PERSONALIZACION'));
     expect(auth.rutaInicial()).toBe('/403');
   });
 });
