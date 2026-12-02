@@ -18,7 +18,16 @@ export const routes: Routes = [
     component: ShellComponent,
     canActivate: [authGuard],
     children: [
-      { path: '', pathMatch: 'full', redirectTo: () => inject(AuthService).rutaInicial() },
+      {
+        path: '',
+        pathMatch: 'full',
+        // Esta redirección corre antes que authGuard: sin sesión aún no hay módulos y
+        // rutaInicial() daría /403, que luego quedaba guardado como ?redirect= del login.
+        redirectTo: () => {
+          const auth = inject(AuthService);
+          return auth.usuario() ? auth.rutaInicial() : '/login';
+        },
+      },
       {
         path: 'dashboard',
         canActivate: [permisoGuard],
