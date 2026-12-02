@@ -1,7 +1,7 @@
 # SneakerFever
 
-Tienda online de zapatillas, ropa y accesorios, con panel de administración
-(ventas, créditos, inventario, catálogo, usuarios y perfiles).
+Sistema web de gestión comercial para una tienda de calzado deportivo: panel
+de administración (dashboard, ventas, clientes, catálogo, usuarios y perfiles).
 Proyecto académico de la Universidad Tecnológica del Perú (UTP).
 
 ## Arquitectura
@@ -9,15 +9,16 @@ Proyecto académico de la Universidad Tecnológica del Perú (UTP).
 | Parte | Tecnología | Ubicación |
 |---|---|---|
 | Backend / API REST | Java 21, Spring Boot 3.5, Spring Data JPA, Spring Security + JWT | `src/main/java/com/example/acceso` |
-| Frontend (panel admin + tienda) | React 19, TypeScript, Vite, Tailwind | `frontend/` |
+| Frontend (panel admin) | Angular 21, TypeScript, SASS (sin librerías de UI) | `frontend/` |
 | Base de datos | MySQL 8 | `docker-compose.yml`, `acceso.sql` |
 | Microservicio de contacto / FAQ (opcional) | Node.js + Express, puerto 3000 | `src/main/java/com/example/acceso/servicios-api` |
 
 El backend se organiza por dominio (`producto`, `venta`, `inventario`, ...),
 cada uno con su Controller → Service → Repository → Entity.
 
-El backend es solo API REST (JSON): toda la interfaz, tanto la tienda como el
-panel de administración, es el SPA de React en `frontend/`. Las imágenes del
+El backend es solo API REST (JSON): toda la interfaz es el SPA de Angular en
+`frontend/` (componentes standalone, signals, Reactive Forms, lazy loading por
+módulo, guards por permiso). El cliente React anterior queda solo en el historial de git. Las imágenes del
 sitio están en `src/main/resources/static/web/images` y se sirven en `/web/images/**`.
 
 ## Seguridad
@@ -80,16 +81,25 @@ Edita `application.properties` (está en `.gitignore`, nunca se sube):
 ```bash
 cd frontend
 npm install
-npm run dev                 # http://localhost:5173 (proxy hacia :8082)
-npm run build               # verificación de tipos + build de producción
-npm run lint
+npx ng serve                # http://localhost:4200 (proxy.conf.json hacia :8082)
+npx ng build                # build de producción en dist/frontend-angular/browser
+npx ng test --watch=false   # pruebas unitarias (Vitest)
 ```
+
+Usuario de prueba de `acceso.sql`: `admin` / `admin123`.
+
+| Módulo | Ruta | Permiso |
+|---|---|---|
+| Dashboard | `/dashboard` | `DASHBOARD` |
+| Categorías, Marcas, Productos | `/categorias`, `/marcas`, `/productos` | `CATEGORIAS`, `MARCAS`, `PRODUCTOS` |
+| Clientes | `/clientes` | `CLIENTES` |
+| Ventas (contado: registrar, detalle, anular) | `/ventas` | `VENTAS` |
+| Usuarios y perfiles | `/usuarios`, `/perfiles` | `USUARIOS`, `PERFILES` |
 
 ### 4. Microservicio Node (opcional)
 
-Sirve el formulario de contacto y las preguntas frecuentes del sitio público.
-Si no está levantado, el sitio funciona igual y esas secciones muestran un
-aviso.
+Servía el formulario de contacto y las preguntas frecuentes del sitio público
+(del cliente React anterior). No lo necesita el panel Angular.
 
 ```bash
 cd src/main/java/com/example/acceso/servicios-api
