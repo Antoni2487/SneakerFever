@@ -10,6 +10,7 @@ import { Opcion, Usuario } from '../../shared/models/usuario';
  * que en algunos módulos viene como "/usuarios/listar" del panel anterior.
  */
 export const MODULOS_IMPLEMENTADOS: Record<string, string> = {
+  DASHBOARD: '/dashboard',
   CATEGORIAS: '/categorias',
   MARCAS: '/marcas',
   PRODUCTOS: '/productos',

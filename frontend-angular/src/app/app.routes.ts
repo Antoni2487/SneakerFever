@@ -20,6 +20,12 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: () => inject(AuthService).rutaInicial() },
       {
+        path: 'dashboard',
+        canActivate: [permisoGuard],
+        data: { permiso: 'DASHBOARD' },
+        loadChildren: () => import('./features/dashboard/dashboard.routes').then((m) => m.DASHBOARD_ROUTES),
+      },
+      {
         path: 'categorias',
         canActivate: [permisoGuard],
         data: { permiso: 'CATEGORIAS' },

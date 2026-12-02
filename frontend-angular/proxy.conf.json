@@ -38,5 +38,9 @@
   "/web/images": {
     "target": "http://localhost:8082",
     "secure": false
+  },
+  "/admin/api": {
+    "target": "http://localhost:8082",
+    "secure": false
   }
 }
