@@ -14,7 +14,7 @@ import { Venta } from '../../../shared/models/venta';
           <div><dt>Cliente</dt><dd>{{ v.cliente_nombre }} <small class="text-muted">({{ v.cliente_documento }})</small></dd></div>
           <div><dt>Fecha</dt><dd>{{ v.fecha_creacion | date: 'dd/MM/yyyy HH:mm' }}</dd></div>
           <div><dt>Forma de pago</dt><dd>{{ v.forma_pago === 'CONTADO' ? 'Contado' : 'Crédito' }}</dd></div>
-          <div><dt>Estado</dt><dd>{{ v.estado }}</dd></div>
+          <div><dt>Estado</dt><dd>{{ v.estado === 'PAGADA' ? 'Pagada' : v.estado === 'ANULADA' ? 'Anulada' : 'Pendiente' }}</dd></div>
           <div><dt>Vendedor</dt><dd>{{ v.usuario_creacion ?? '—' }}</dd></div>
         </dl>
         <div class="table-wrapper">

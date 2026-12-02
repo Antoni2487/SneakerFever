@@ -15,6 +15,7 @@
 
   &.abierto {
     transform: translateX(0);
+    box-shadow: $shadow-lg;
   }
 
   @include respond-to(lg) {
@@ -27,44 +28,89 @@
   align-items: center;
   gap: $space-3;
   height: $topbar-height;
-  padding: 0 $space-4;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 $space-6;
   color: #fff;
-  font-weight: 700;
 
-  img {
+  .sello {
+    display: grid;
+    place-items: center;
+    width: 2rem;
     height: 2rem;
+    border-radius: $radius-sm;
+    background: $color-accent;
+    color: $color-navy;
+    transform: rotate(-8deg);
+  }
+
+  .nombre {
+    @include display(1.15rem, 700);
+
+    b {
+      font-weight: 900;
+      color: $color-accent;
+    }
   }
 }
 
 nav {
-  padding: $space-4 $space-2;
+  padding: $space-4 $space-3;
 
   .titulo {
-    margin: 0 $space-2 $space-2;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.6;
+    margin: 0 $space-3 $space-2;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    color: rgba($color-sidebar-text, 0.6);
   }
 
   a {
+    position: relative;
     display: flex;
     align-items: center;
     gap: $space-3;
-    padding: $space-2 $space-3;
+    padding: 0.625rem $space-3;
+    margin-bottom: 2px;
     border-radius: $radius;
     color: inherit;
+    font-size: 0.9375rem;
     text-decoration: none;
+    transition: background $transition, color $transition;
+
+    .bi {
+      font-size: 1.05rem;
+      opacity: 0.85;
+    }
 
     &:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(#fff, 0.06);
       color: #fff;
     }
 
+    // Ítem activo: fondo más claro y la marca naranja a la izquierda.
     &.activo {
-      background: $color-primary;
+      background: rgba(#fff, 0.1);
       color: #fff;
+      font-weight: 600;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: -$space-3;
+        top: 20%;
+        bottom: 20%;
+        width: 4px;
+        border-radius: 0 4px 4px 0;
+        background: $color-accent;
+      }
+
+      .bi {
+        color: $color-accent;
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: -2px;
     }
   }
 

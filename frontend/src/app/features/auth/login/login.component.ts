@@ -3,7 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ApiError } from '../../../core/http/api-error';
-import { sinEspaciosEnBlanco } from '../../../shared/forms/validators';
+import { nombreUsuario, sinEspaciosEnBlanco } from '../../../shared/forms/validators';
 import { FieldErrorComponent } from '../../../shared/components/field-error/field-error.component';
 
 @Component({
@@ -22,9 +22,17 @@ export class LoginComponent {
   protected readonly enviando = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly verClave = signal(false);
+  /** Aviso de Bloq Mayús mientras se escribe la contraseña. */
+  protected readonly mayus = signal(false);
+
+  detectarMayus(e: Event): void {
+    if (e instanceof KeyboardEvent && typeof e.getModifierState === 'function') {
+      this.mayus.set(e.getModifierState('CapsLock'));
+    }
+  }
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
-    usuario: ['', [Validators.required, sinEspaciosEnBlanco, Validators.maxLength(50)]],
+    usuario: ['', [Validators.required, sinEspaciosEnBlanco, nombreUsuario, Validators.maxLength(50)]],
     clave: ['', [Validators.required, Validators.maxLength(100)]],
   });
 

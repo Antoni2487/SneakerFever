@@ -36,6 +36,7 @@ export class VentasPageComponent implements OnInit {
   protected readonly detalle = signal<Venta | null>(null);
   protected readonly aAnular = signal<Venta | null>(null);
   protected readonly anulando = signal(false);
+  protected readonly etiquetaEstado: Record<string, string> = { PAGADA: 'Pagada', PENDIENTE: 'Pendiente', ANULADA: 'Anulada' };
 
   ngOnInit(): void {
     this.busqueda$

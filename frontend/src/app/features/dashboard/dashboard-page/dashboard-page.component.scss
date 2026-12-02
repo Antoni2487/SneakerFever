@@ -40,7 +40,10 @@ $tonos: (
   }
 
   strong {
-    font-size: $font-size-lg;
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-stretch: 115%;
+    font-variant-numeric: tabular-nums;
   }
 
   small {
