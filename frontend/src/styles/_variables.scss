@@ -1,28 +1,41 @@
-// Paleta y medidas de SneakerFever. Todos los estilos usan estas variables:
-// cambiar un color aquí lo cambia en toda la aplicación.
+// Paleta y medidas de SneakerFever, tomadas de la Jordan 1 "Electro Orange"
+// del catálogo: naranja eléctrico de acento, azul cancha y blanco piel.
+// Todos los estilos usan estas variables: cambiar un color aquí lo cambia en toda la app.
 
-// Colores de marca
-$color-primary: #007bff;
-$color-primary-hover: #0069d9;
-$color-success: #28a745;
-$color-danger: #dc3545;
-$color-danger-hover: #a71d2a;
-$color-warning: #f0ad4e;
+// Marca
+$color-orange: #ff5a1f; // acento de marca: login, ítem activo del menú, foco
+$color-orange-dark: #d9430c;
+$color-navy: #16213e; // azul cancha: sidebar y botones principales
+$color-navy-light: #24345e;
+
+// Roles (los componentes usan estos nombres)
+$color-primary: $color-navy;
+$color-primary-hover: $color-navy-light;
+$color-accent: $color-orange;
+$color-success: #15803d;
+$color-danger: #c8312b;
+$color-danger-hover: #9f2520;
+$color-warning: #d97706;
+$color-info: #2563eb;
 
 // Neutros
-$color-text: #1e293b;
-$color-muted: #64748b;
-$color-border: #e2e8f0;
-$color-bg: #f5f5f5;
+$color-text: #1a2233;
+$color-muted: #5b6477; // gris suela
+$color-border: #e2e6ee;
+$color-bg: #f4f5f7; // blanco piel
 $color-surface: #ffffff;
-$color-sidebar: #111827;
-$color-sidebar-text: #cbd5e1;
+$color-sidebar: $color-navy;
+$color-sidebar-text: #b8c2d9;
 
-// Tipografía
-$font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+// Tipografía: una sola familia (Archivo), con el ancho como contraste.
+$font-sans: 'Archivo Variable', 'Archivo', system-ui, 'Segoe UI', Roboto, sans-serif;
+$font-stretch-display: 125%; // títulos expandidos, como la etiqueta de una caja de zapatillas
+$font-size-xs: 0.75rem;
 $font-size-sm: 0.875rem;
 $font-size-base: 1rem;
 $font-size-lg: 1.25rem;
+$font-size-xl: 1.75rem;
+$font-size-display: clamp(3rem, 7vw, 6.5rem);
 
 // Espaciado y forma
 $space-1: 0.25rem;
@@ -30,13 +43,21 @@ $space-2: 0.5rem;
 $space-3: 0.75rem;
 $space-4: 1rem;
 $space-6: 1.5rem;
-$radius: 0.5rem;
-$shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
-$shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.18);
+$space-8: 2rem;
+$space-12: 3rem;
+$radius-sm: 0.375rem;
+$radius: 0.625rem;
+$radius-lg: 1rem;
+$shadow: 0 1px 2px rgba(22, 33, 62, 0.05);
+$shadow-lg: 0 24px 48px -12px rgba(22, 33, 62, 0.28);
+$transition: 0.15s ease;
+
+// Controles de formulario
+$control-height: 2.75rem;
 
 // Layout
-$sidebar-width: 15rem;
-$topbar-height: 3.5rem;
+$sidebar-width: 16rem;
+$topbar-height: 4rem;
 
 // Breakpoints
 $breakpoints: (

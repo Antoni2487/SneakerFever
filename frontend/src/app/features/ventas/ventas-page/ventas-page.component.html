@@ -42,7 +42,7 @@
                 <td class="num">S/ {{ v.total | number: '1.2-2' }}</td>
                 <td>
                   <span class="badge" [class.badge-success]="v.estado === 'PAGADA'" [class.badge-primary]="v.estado === 'PENDIENTE'"
-                    [class.badge-danger]="v.estado === 'ANULADA'">{{ v.estado }}</span>
+                    [class.badge-danger]="v.estado === 'ANULADA'">{{ etiquetaEstado[v.estado] }}</span>
                 </td>
                 <td class="acciones">
                   <button type="button" class="btn btn-ghost btn-icon" title="Ver detalle" (click)="verDetalle(v)"><i class="bi bi-eye"></i></button>

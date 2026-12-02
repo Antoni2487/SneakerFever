@@ -1,53 +1,64 @@
 <main class="login">
-  <section class="panel">
-    <header>
+  <!-- Lado de marca: la Jordan 1 "Electro Orange" del catálogo sobre su propio color. -->
+  <section class="marca" aria-hidden="true">
+    <p class="palabra arriba">Sneaker</p>
+    <img class="zapatilla" src="images/hero-jordan.png" alt="" />
+    <p class="palabra abajo">Fever</p>
+    <p class="lema">Ventas, stock y clientes de la tienda en un solo lugar.</p>
+  </section>
+
+  <section class="acceso">
+    <div class="caja">
       <img src="images/logoX.png" alt="SneakerFever" class="logo" />
-      <h1>Panel SneakerFever</h1>
-      <p>Inicia sesión para continuar</p>
-    </header>
+      <h1>Inicia sesión</h1>
+      <p class="sub">Entra con el usuario que te dio el administrador.</p>
 
-    @if (error(); as mensaje) {
-      <div class="alert alert-error" role="alert"><i class="bi bi-exclamation-circle"></i> {{ mensaje }}</div>
-    }
+      @if (error(); as mensaje) {
+        <div class="alert alert-error" role="alert"><i class="bi bi-exclamation-octagon"></i> {{ mensaje }}</div>
+      }
 
-    <form [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
-      <div class="form-group">
-        <label for="usuario">Usuario</label>
-        <input
-          id="usuario"
-          class="input"
-          formControlName="usuario"
-          autocomplete="username"
-          [class.is-invalid]="form.controls.usuario.invalid && form.controls.usuario.touched"
-        />
-        <app-field-error [control]="form.controls.usuario" />
-      </div>
-
-      <div class="form-group">
-        <label for="clave">Contraseña</label>
-        <div class="clave">
-          <input
-            id="clave"
-            class="input"
-            formControlName="clave"
-            autocomplete="current-password"
-            [type]="verClave() ? 'text' : 'password'"
-            [class.is-invalid]="form.controls.clave.invalid && form.controls.clave.touched"
-          />
-          <button type="button" class="ver" [attr.aria-label]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'" (click)="verClave.set(!verClave())">
-            <i class="bi" [class.bi-eye]="!verClave()" [class.bi-eye-slash]="verClave()"></i>
-          </button>
+      <form [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
+        <div class="form-group">
+          <label for="usuario">Usuario</label>
+          <div class="campo">
+            <i class="bi bi-person" aria-hidden="true"></i>
+            <input id="usuario" class="input" formControlName="usuario" autocomplete="username" maxlength="50"
+              placeholder="ej. cajera" autocapitalize="off" spellcheck="false"
+              [class.is-invalid]="form.controls.usuario.invalid && form.controls.usuario.touched" />
+          </div>
+          <app-field-error [control]="form.controls.usuario" />
         </div>
-        <app-field-error [control]="form.controls.clave" />
-      </div>
 
-      <button type="submit" class="btn btn-primary entrar" [disabled]="enviando()">
-        @if (enviando()) {
-          Ingresando...
-        } @else {
-          <i class="bi bi-box-arrow-in-right"></i> Ingresar
-        }
-      </button>
-    </form>
+        <div class="form-group">
+          <label for="clave">Contraseña</label>
+          <div class="campo clave">
+            <i class="bi bi-lock" aria-hidden="true"></i>
+            <input id="clave" class="input" formControlName="clave" autocomplete="current-password" maxlength="100"
+              placeholder="Tu contraseña"
+              [type]="verClave() ? 'text' : 'password'"
+              [class.is-invalid]="form.controls.clave.invalid && form.controls.clave.touched"
+              (keyup)="detectarMayus($event)" (keydown)="detectarMayus($event)" (blur)="mayus.set(false)" />
+            <button type="button" class="ver" [attr.aria-label]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              [attr.aria-pressed]="verClave()" (click)="verClave.set(!verClave())">
+              <i class="bi" [class.bi-eye]="!verClave()" [class.bi-eye-slash]="verClave()"></i>
+            </button>
+          </div>
+          @if (mayus()) {
+            <small class="aviso" role="status"><i class="bi bi-capslock-fill"></i> Bloq Mayús está activado</small>
+          }
+          <app-field-error [control]="form.controls.clave" />
+        </div>
+
+        <button type="submit" class="btn btn-accent entrar" [disabled]="enviando()">
+          @if (enviando()) {
+            <span class="spinner" aria-hidden="true"></span> Ingresando...
+          } @else {
+            Ingresar al panel
+          }
+        </button>
+      </form>
+
+      <p class="pie">Universidad Tecnológica del Perú · Desarrollo Web Integrado</p>
+    </div>
   </section>
 </main>

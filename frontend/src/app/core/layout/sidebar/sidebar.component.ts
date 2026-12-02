@@ -9,11 +9,11 @@ import { Opcion } from '../../../shared/models/usuario';
   template: `
     <aside class="sidebar" [class.abierto]="abierto()">
       <div class="marca">
-        <img src="images/logoX.png" alt="" />
-        <span>SneakerFever</span>
+        <span class="sello" aria-hidden="true"><i class="bi bi-lightning-charge-fill"></i></span>
+        <span class="nombre">Sneaker<b>Fever</b></span>
       </div>
       <nav>
-        <p class="titulo">Gestión</p>
+        <p class="titulo">Panel de gestión</p>
         @for (op of opciones(); track op.id) {
           <a [routerLink]="op.ruta" routerLinkActive="activo" (click)="navegado.emit()">
             <i class="bi" [class]="'bi ' + icono(op.icono)"></i>

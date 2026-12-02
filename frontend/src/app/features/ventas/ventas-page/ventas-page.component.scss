@@ -11,7 +11,8 @@
 
 .comprobante {
   font-weight: 600;
-  font-family: ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .num {

@@ -7,6 +7,8 @@
   display: inline-flex;
   align-items: center;
   gap: $space-2;
+  justify-content: center;
+  min-height: 2.5rem;
   padding: $space-2 $space-4;
   border: 1px solid transparent;
   border-radius: $radius;
@@ -14,7 +16,7 @@
   font-size: $font-size-sm;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background $transition, border-color $transition, color $transition;
 
   &:disabled {
     opacity: 0.6;
@@ -45,29 +47,92 @@
 
   &:hover:not(:disabled) {
     background: $color-bg;
+    border-color: color.adjust($color-border, $lightness: -10%);
   }
 }
 
-.btn-icon {
-  padding: $space-1 $space-2;
+.btn-accent {
+  @include button-variant($color-accent, $color-navy);
 }
+
+.btn-icon {
+  min-height: 2.25rem;
+  min-width: 2.25rem;
+  padding: $space-1 $space-2;
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    border-color: $color-border;
+  }
+}
+
+// Íconos de estado de los campos (check verde / alerta roja).
+$icono-ok: "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2315803d'%3E%3Cpath d='M13.485 1.431a1.473 1.473 0 0 1 2.104 2.062l-7.84 9.801a1.473 1.473 0 0 1-2.12.04L.431 8.138a1.473 1.473 0 0 1 2.084-2.083l4.111 4.112 6.82-8.69a.486.486 0 0 1 .04-.045z'/%3E%3C/svg%3E";
+$icono-error: "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23c8312b'%3E%3Cpath d='M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z'/%3E%3Cpath d='M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z'/%3E%3C/svg%3E";
 
 .input {
   width: 100%;
+  min-height: $control-height;
   padding: $space-2 $space-3;
   border: 1px solid $color-border;
   border-radius: $radius;
   font: inherit;
-  background: $color-surface;
+  background-color: $color-surface;
   color: $color-text;
+  transition: border-color $transition, box-shadow $transition, background-color $transition;
+
+  &::placeholder {
+    color: color.adjust($color-muted, $lightness: 18%);
+  }
+
+  &:hover:not(:focus):not(:disabled):not([readonly]) {
+    border-color: color.adjust($color-border, $lightness: -12%);
+  }
 
   &:focus {
     @include focus-ring;
   }
 
-  &.is-invalid {
-    border-color: $color-danger;
+  &:disabled,
+  &[readonly] {
+    background-color: $color-bg;
+    color: $color-muted;
   }
+
+  // Validación visible en todos los formularios reactivos del panel:
+  // rojo cuando el campo tocado es inválido, verde cuando se editó y es válido.
+  &.is-invalid,
+  &.ng-invalid.ng-touched {
+    border-color: $color-danger;
+    background-color: rgba($color-danger, 0.03);
+
+    &:focus {
+      @include focus-ring($color-danger);
+    }
+  }
+
+  &:not(select):not(textarea):not([type='number']):not([type='search']) {
+    &.is-invalid,
+    &.ng-invalid.ng-touched {
+      @include field-icon($icono-error);
+    }
+
+    &.ng-valid.ng-dirty:not([readonly]):not(:placeholder-shown) {
+      @include field-icon($icono-ok);
+    }
+  }
+
+  &.ng-valid.ng-dirty:not([readonly]) {
+    border-color: rgba($color-success, 0.55);
+
+    &:focus {
+      @include focus-ring($color-success);
+    }
+  }
+}
+
+textarea.input {
+  resize: vertical;
 }
 
 .form-group {
@@ -79,6 +144,12 @@
   label {
     font-size: $font-size-sm;
     font-weight: 600;
+    color: $color-text;
+  }
+
+  // Indicador de campo obligatorio cuando el label termina en " *".
+  small.text-muted {
+    font-size: $font-size-xs;
   }
 }
 
@@ -102,8 +173,13 @@
   font-size: $font-size-sm;
   margin-bottom: $space-4;
 
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+
   &-error {
-    background: rgba($color-danger, 0.1);
+    background: rgba($color-danger, 0.08);
+    border: 1px solid rgba($color-danger, 0.25);
     color: $color-danger-hover;
   }
 }
@@ -131,8 +207,13 @@
   }
 
   &-primary {
-    background: rgba($color-primary, 0.15);
-    color: $color-primary-hover;
+    background: rgba($color-info, 0.12);
+    color: color.adjust($color-info, $lightness: -12%);
+  }
+
+  &-accent {
+    background: rgba($color-accent, 0.14);
+    color: $color-orange-dark;
   }
 }
 
@@ -154,15 +235,24 @@
   }
 
   th {
-    background: $color-bg;
+    background: color.adjust($color-bg, $lightness: 1.5%);
     color: $color-muted;
     font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.75rem;
+    font-size: $font-size-xs;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
   }
 
-  tbody tr:hover {
-    background: rgba($color-primary, 0.03);
+  tbody tr {
+    transition: background $transition;
+
+    &:hover {
+      background: rgba($color-accent, 0.035);
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
   }
 
   .acciones {
@@ -178,6 +268,10 @@
   justify-content: space-between;
   gap: $space-4;
   margin-bottom: $space-6;
+
+  h1 {
+    @include display($font-size-xl);
+  }
 
   p {
     margin: $space-1 0 0;
@@ -221,4 +315,27 @@
 
 select.input {
   appearance: auto;
+}
+
+// Una tabla dentro de una tarjeta no lleva su propia caja: se integra a la tarjeta.
+.card .table-wrapper {
+  border: none;
+  border-top: 1px solid $color-border;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0 (-$space-6);
+
+  th:first-child,
+  td:first-child {
+    padding-left: $space-6;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: $space-6;
+  }
+}
+
+.card .toolbar {
+  margin-bottom: $space-4;
 }

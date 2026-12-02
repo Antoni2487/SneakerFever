@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { Usuario } from '../../../shared/models/usuario';
 
 /** Barra superior. Muestra el usuario (input) y avisa acciones al Shell (output). */
@@ -10,7 +10,7 @@ import { Usuario } from '../../../shared/models/usuario';
         <i class="bi bi-list"></i>
       </button>
       <div class="usuario">
-        <i class="bi bi-person-circle"></i>
+        <span class="avatar" aria-hidden="true">{{ iniciales() }}</span>
         <div>
           <strong>{{ usuario()?.nombre }}</strong>
           <small>{{ usuario()?.perfil?.nombre }}</small>
@@ -25,6 +25,16 @@ import { Usuario } from '../../../shared/models/usuario';
 })
 export class TopbarComponent {
   readonly usuario = input<Usuario | null>(null);
+
+  /** "Ana Demo" → "AD": avatar sin depender de una foto. */
+  readonly iniciales = computed(() =>
+    (this.usuario()?.nombre ?? '?')
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0].toUpperCase())
+      .join(''),
+  );
   readonly menuToggle = output<void>();
   readonly logout = output<void>();
 }
