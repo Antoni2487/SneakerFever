@@ -15,17 +15,17 @@
   } @else if (resumen(); as r) {
     <div class="kpis">
       <article class="kpi primario">
-        <i class="bi bi-calendar-day"></i>
+        <i class="bi bi-cash-coin"></i>
         <span>Ventas hoy</span>
         <strong>S/ {{ r.ventas.ventasHoy ?? 0 | number: '1.2-2' }}</strong>
       </article>
       <article class="kpi exito">
-        <i class="bi bi-calendar-week"></i>
+        <i class="bi bi-graph-up-arrow"></i>
         <span>Ventas de la semana</span>
         <strong>S/ {{ r.ventas.ventasSemana ?? 0 | number: '1.2-2' }}</strong>
       </article>
       <article class="kpi info">
-        <i class="bi bi-calendar-month"></i>
+        <i class="bi bi-bar-chart-line"></i>
         <span>Ventas del mes</span>
         <strong>S/ {{ r.ventas.ventasMes ?? 0 | number: '1.2-2' }}</strong>
       </article>
