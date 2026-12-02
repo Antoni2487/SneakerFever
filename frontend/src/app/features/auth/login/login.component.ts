@@ -6,6 +6,16 @@ import { ApiError } from '../../../core/http/api-error';
 import { nombreUsuario, sinEspaciosEnBlanco } from '../../../shared/forms/validators';
 import { FieldErrorComponent } from '../../../shared/components/field-error/field-error.component';
 
+/**
+ * A dónde ir después de iniciar sesión: la ruta que se pidió antes del login, salvo que
+ * sea una página de error o el propio login (volver ahí no tiene sentido).
+ */
+export function destinoTrasLogin(redirect: string | undefined, inicial: string): string {
+  const ruta = (redirect ?? '').split('?')[0];
+  if (!ruta || !ruta.startsWith('/') || ruta.startsWith('//') || ['/403', '/login', '/404'].includes(ruta)) return inicial;
+  return redirect as string;
+}
+
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule, FieldErrorComponent],
@@ -47,7 +57,7 @@ export class LoginComponent {
     this.auth.login(usuario.trim(), clave).subscribe({
       next: () => {
         this.enviando.set(false);
-        this.router.navigateByUrl(this.redirect() || this.auth.rutaInicial());
+        this.router.navigateByUrl(destinoTrasLogin(this.redirect(), this.auth.rutaInicial()));
       },
       error: (e: unknown) => {
         this.enviando.set(false);

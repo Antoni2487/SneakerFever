@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
-import { LoginComponent } from './login.component';
+import { LoginComponent, destinoTrasLogin } from './login.component';
 import { authInterceptor } from '../../../core/auth/auth.interceptor';
 import { errorInterceptor } from '../../../core/http/error.interceptor';
 import { usuarioCon } from '../../../core/auth/testing';
@@ -78,5 +78,18 @@ describe('LoginComponent', () => {
     backend.expectOne('/api/auth/login').flush({ success: true, accessToken: 't', usuario: usuarioCon('PRODUCTOS') });
     await fixture.whenStable();
     expect(navegar).toHaveBeenCalledWith('/productos');
+  });
+});
+
+describe('destinoTrasLogin', () => {
+  it('vuelve a la ruta pedida antes del login', () => {
+    expect(destinoTrasLogin('/ventas', '/dashboard')).toBe('/ventas');
+  });
+
+  it('ignora /403, /login, vacío y URLs externas, y usa la ruta inicial', () => {
+    expect(destinoTrasLogin('/403', '/dashboard')).toBe('/dashboard');
+    expect(destinoTrasLogin('/login?redirect=%2F', '/dashboard')).toBe('/dashboard');
+    expect(destinoTrasLogin(undefined, '/dashboard')).toBe('/dashboard');
+    expect(destinoTrasLogin('//evil.com', '/dashboard')).toBe('/dashboard');
   });
 });
