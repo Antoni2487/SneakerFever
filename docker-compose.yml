@@ -30,6 +30,10 @@ services:
     build: .
     container_name: sneakerfever-backend
     restart: unless-stopped
+    # Publicado para que `ng serve` (proxy.conf.json → localhost:8082) use este backend.
+    # Si corres el backend con Maven a la vez, detén este contenedor: ambos usan el 8082.
+    ports:
+      - "8082:8082"
     depends_on:
       mysql:
         condition: service_healthy
