@@ -1,0 +1,96 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Inventario</h1>
+      <p class="text-muted">Entradas, salidas y kardex de cada producto</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="formAbierto.set(true)"><i class="bi bi-plus-lg"></i> Registrar movimiento</button>
+  </header>
+
+  @if (stockBajo().length) {
+    <div class="aviso-stock" role="status">
+      <i class="bi bi-exclamation-triangle"></i>
+      <div>
+        <strong>{{ stockBajo().length }} productos en su stock mínimo o por debajo</strong>
+        <p>
+          @for (p of stockBajo(); track p.id) {
+            <span class="chip">{{ p.nombre }} · {{ p.stock }} / mín. {{ p.stockMinimo }}</span>
+          }
+        </p>
+      </div>
+    </div>
+  }
+
+  <div class="card">
+    <h2>Últimos movimientos</h2>
+    @if (errorCarga(); as mensaje) {
+      <div class="alert alert-error" role="alert">
+        <i class="bi bi-exclamation-circle"></i> {{ mensaje }}
+        <button type="button" class="btn btn-ghost btn-icon" (click)="cargar()">Reintentar</button>
+      </div>
+    } @else {
+      <div class="table-wrapper">
+        <table class="table">
+          <thead>
+            <tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Motivo</th><th class="num">Cantidad</th><th class="num">Stock</th><th>Usuario</th></tr>
+          </thead>
+          <tbody>
+            @for (m of ultimos(); track m.id) {
+              <tr>
+                <td>{{ m.fechaMovimiento | date: 'dd/MM/yyyy HH:mm' }}</td>
+                <td class="nombre">{{ m.productoNombre }}</td>
+                <td><span class="badge" [class.badge-success]="!restaStock(m.tipoMovimiento)" [class.badge-danger]="restaStock(m.tipoMovimiento)">{{ etiquetaTipo[m.tipoMovimiento] }}</span></td>
+                <td>{{ motivos[m.motivo] }}</td>
+                <td class="num" [class.sale]="restaStock(m.tipoMovimiento)">{{ restaStock(m.tipoMovimiento) ? '−' : '+' }}{{ m.cantidad }}</td>
+                <td class="num">{{ m.stockAnterior }} → <strong>{{ m.stockNuevo }}</strong></td>
+                <td class="text-muted">{{ m.usuarioNombre ?? '—' }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" class="empty">{{ cargando() ? 'Cargando movimientos...' : 'Aún no hay movimientos registrados.' }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <div class="card kardex">
+    <div class="kardex-cabecera">
+      <h2>Kardex por producto</h2>
+      <select class="input" aria-label="Producto del kardex" (change)="verKardex(+$any($event.target).value || null)">
+        <option value="">Elige un producto</option>
+        @for (p of productos(); track p.id) {
+          <option [value]="p.id">{{ p.nombre }}</option>
+        }
+      </select>
+    </div>
+    @if (productoKardex()) {
+      <div class="table-wrapper">
+        <table class="table">
+          <thead>
+            <tr><th>Fecha</th><th>Tipo</th><th>Motivo</th><th class="num">Entrada</th><th class="num">Salida</th><th class="num">Saldo</th><th>Observaciones</th></tr>
+          </thead>
+          <tbody>
+            @for (m of kardex(); track m.id) {
+              <tr>
+                <td>{{ m.fechaMovimiento | date: 'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ etiquetaTipo[m.tipoMovimiento] }}</td>
+                <td>{{ motivos[m.motivo] }}</td>
+                <td class="num">{{ restaStock(m.tipoMovimiento) ? '' : m.cantidad }}</td>
+                <td class="num sale">{{ restaStock(m.tipoMovimiento) ? m.cantidad : '' }}</td>
+                <td class="num"><strong>{{ m.stockNuevo }}</strong></td>
+                <td class="text-muted">{{ m.observaciones || '—' }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" class="empty">{{ cargandoKardex() ? 'Cargando kardex...' : 'Este producto aún no tiene movimientos.' }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="empty">Elige un producto para ver todas sus entradas y salidas con el saldo después de cada una.</p>
+    }
+  </div>
+</section>
+
+<app-movimiento-form [open]="formAbierto()" [productos]="productos()" (saved)="alRegistrar($event)" (closed)="formAbierto.set(false)" />
