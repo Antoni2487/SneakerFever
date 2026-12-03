@@ -90,6 +90,29 @@ class ClienteServiceTest {
     }
 
     @Test
+    void consultarDocumento_sinToken_avisaQueFaltaConfigurar() {
+        ReflectionTestUtils.setField(clienteService, "miapiToken", "");
+
+        Map<String, Object> r = clienteService.consultarDocumento("12345678");
+
+        assertThat(r.get("success")).isEqualTo(false);
+        assertThat((String) r.get("message")).contains("MIAPI_TOKEN");
+        org.mockito.Mockito.verifyNoInteractions(restTemplate);
+    }
+
+    @Test
+    void consultarDocumento_tokenRechazado_lodiceClaro() {
+        when(restTemplate.exchange(anyString(), eq(HttpMethod.GET), any(HttpEntity.class), eq(DniResponseDTO.class)))
+                .thenThrow(org.springframework.web.client.HttpClientErrorException.create(
+                        org.springframework.http.HttpStatus.UNAUTHORIZED, "Unauthorized", null, null, null));
+
+        Map<String, Object> r = clienteService.consultarDocumento("12345678");
+
+        assertThat(r.get("success")).isEqualTo(false);
+        assertThat((String) r.get("message")).contains("token");
+    }
+
+    @Test
     void obtenerOCrear_existente_noConsultaLaApi() {
         Cliente existente = Cliente.builder().id(1L).documento("12345678").nombre("Juan").estado(1).build();
         when(clienteRepository.findByDocumento("12345678")).thenReturn(Optional.of(existente));
