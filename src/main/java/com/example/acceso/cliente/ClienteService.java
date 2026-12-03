@@ -15,6 +15,8 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.HashMap;
@@ -60,6 +62,13 @@ public class ClienteService {
             if (!documento.matches("^[0-9]{8}$|^[0-9]{11}$")) {
                 resultado.put("success", false);
                 resultado.put("message", "El documento debe ser un DNI (8 dígitos) o RUC (11 dígitos)");
+                return resultado;
+            }
+
+            // Sin token, miapi.cloud rechaza todo: se avisa claro en vez de un error genérico.
+            if (miapiToken == null || miapiToken.isBlank()) {
+                resultado.put("success", false);
+                resultado.put("message", "La consulta a RENIEC/SUNAT no está configurada (falta MIAPI_TOKEN). Ingrese el nombre manualmente.");
                 return resultado;
             }
 
@@ -114,6 +123,20 @@ public class ClienteService {
                 }
             }
 
+        } catch (HttpStatusCodeException e) {
+            int status = e.getStatusCode().value();
+            resultado.put("success", false);
+            resultado.put("message", switch (status) {
+                case 401, 403 -> "El servicio de RENIEC/SUNAT rechazó el token (MIAPI_TOKEN inválido o vencido)";
+                case 404 -> "Documento no encontrado en RENIEC/SUNAT";
+                case 429 -> "Se superó el límite de consultas a RENIEC/SUNAT; intente en unos minutos";
+                default -> "El servicio de RENIEC/SUNAT respondió con error (" + status + ")";
+            });
+            resultado.put("advertencia", "Puede continuar ingresando el nombre manualmente");
+        } catch (ResourceAccessException e) {
+            resultado.put("success", false);
+            resultado.put("message", "No se pudo conectar con el servicio de RENIEC/SUNAT");
+            resultado.put("advertencia", "Puede continuar ingresando el nombre manualmente");
         } catch (Exception e) {
             resultado.put("success", false);
             resultado.put("message", "Error al consultar la API: " + ApiResponses.mensajeSeguro(e));
