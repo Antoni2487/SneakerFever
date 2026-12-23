@@ -1,0 +1,50 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.permisos {
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  padding: $space-3 $space-4;
+  margin: 0;
+
+  legend {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    padding: 0 $space-2;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: $space-2;
+
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.permiso {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  &.marcado {
+    border-color: $color-primary;
+    background: rgba($color-primary, 0.06);
+  }
+
+  input {
+    margin-top: 0.2rem;
+  }
+}
+
+.field-error {
+  color: $color-danger;
+  display: block;
+  margin-top: $space-2;
+}

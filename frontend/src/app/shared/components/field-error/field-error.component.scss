@@ -1,0 +1,7 @@
+@use 'variables' as *;
+
+.field-error {
+  display: block;
+  color: $color-danger;
+  font-size: 0.8rem;
+}

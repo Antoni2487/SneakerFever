@@ -1,0 +1,30 @@
+// Estilos compartidos por las páginas de error (403 y 404).
+@use 'variables' as *;
+
+.pagina {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: $space-4;
+}
+
+.estado {
+  max-width: 32rem;
+  margin: $space-6 auto;
+  text-align: center;
+
+  .bi {
+    font-size: 3rem;
+    color: $color-primary;
+  }
+
+  h1 {
+    margin: $space-3 0;
+    font-size: $font-size-lg;
+  }
+
+  p {
+    color: $color-muted;
+    margin-bottom: $space-4;
+  }
+}

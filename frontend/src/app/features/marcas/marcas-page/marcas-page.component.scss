@@ -1,0 +1,39 @@
+@use 'variables' as *;
+
+.buscar {
+  max-width: 320px;
+}
+
+.nombre {
+  font-weight: 600;
+}
+
+.acciones {
+  text-align: right;
+  white-space: nowrap;
+}
+
+tr.inactiva td {
+  opacity: 0.6;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: $radius;
+  background: $color-bg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &.vacio {
+    color: $color-muted;
+  }
+}

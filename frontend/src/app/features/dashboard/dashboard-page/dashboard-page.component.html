@@ -1,0 +1,93 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="text-muted">Resumen del negocio</p>
+    </div>
+    <button type="button" class="btn btn-ghost" (click)="cargar()" [disabled]="cargando()"><i class="bi bi-arrow-clockwise"></i> Actualizar</button>
+  </header>
+
+  @if (error(); as mensaje) {
+    <div class="alert alert-error" role="alert">
+      <i class="bi bi-exclamation-circle"></i> {{ mensaje }}
+      <button type="button" class="btn btn-ghost btn-icon" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else if (resumen(); as r) {
+    <div class="kpis">
+      <article class="kpi primario">
+        <i class="bi bi-cash-coin"></i>
+        <span>Ventas hoy</span>
+        <strong>S/ {{ r.ventas.ventasHoy ?? 0 | number: '1.2-2' }}</strong>
+      </article>
+      <article class="kpi exito">
+        <i class="bi bi-graph-up-arrow"></i>
+        <span>Ventas de la semana</span>
+        <strong>S/ {{ r.ventas.ventasSemana ?? 0 | number: '1.2-2' }}</strong>
+      </article>
+      <article class="kpi info">
+        <i class="bi bi-bar-chart-line"></i>
+        <span>Ventas del mes</span>
+        <strong>S/ {{ r.ventas.ventasMes ?? 0 | number: '1.2-2' }}</strong>
+      </article>
+      <article class="kpi alerta">
+        <i class="bi bi-receipt"></i>
+        <span>Comprobantes emitidos</span>
+        <strong>{{ r.ventas.totalVentas ?? 0 }}</strong>
+      </article>
+      <article class="kpi info">
+        <i class="bi bi-person-badge"></i>
+        <span>Clientes activos</span>
+        <strong>{{ r.clientes.activos ?? 0 }}</strong>
+      </article>
+      <article class="kpi" [class.peligro]="r.stockBajo > 0" [class.exito]="!r.stockBajo">
+        <i class="bi bi-box-seam"></i>
+        <span>Productos activos</span>
+        <strong>{{ r.productos.activos ?? 0 }}</strong>
+        @if (r.stockBajo) {
+          <small>{{ r.stockBajo }} con stock bajo</small>
+        }
+      </article>
+    </div>
+
+    <div class="paneles">
+      <section class="card">
+        <h2>Ventas de los últimos 7 días</h2>
+        @if (tendencia().length) {
+          <div class="barras" role="img" aria-label="Ventas por día">
+            @for (d of tendencia(); track d.fecha) {
+              <div class="barra" [title]="'S/ ' + (d.total | number: '1.2-2') + ' · ' + d.cantidad_ventas + ' ventas'">
+                <span class="valor">{{ d.total | number: '1.0-0' }}</span>
+                <div class="relleno" [style.height.%]="altura(d.total)"></div>
+                <span class="dia">{{ d.fecha | date: 'dd/MM' }}</span>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="empty">Sin ventas en el periodo.</p>
+        }
+      </section>
+
+      <section class="card">
+        <h2>Productos más vendidos</h2>
+        <table class="table">
+          <thead>
+            <tr><th>Producto</th><th class="num">Unidades</th><th class="num">Ingresos</th></tr>
+          </thead>
+          <tbody>
+            @for (p of top(); track p.producto_id) {
+              <tr>
+                <td>{{ p.producto_nombre }}</td>
+                <td class="num">{{ p.cantidad_vendida }}</td>
+                <td class="num">S/ {{ p.total_ingresos | number: '1.2-2' }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="3" class="empty">Aún no hay ventas.</td></tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    </div>
+  } @else if (cargando()) {
+    <p class="empty">Cargando indicadores...</p>
+  }
+</section>

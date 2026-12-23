@@ -1,0 +1,34 @@
+@use 'variables' as *;
+
+.buscar {
+  max-width: 360px;
+}
+
+.table-wrapper.cargando {
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.comprobante {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.acciones {
+  text-align: right;
+  white-space: nowrap;
+}
+
+tr.anulada td {
+  opacity: 0.55;
+
+  &.comprobante {
+    text-decoration: line-through;
+  }
+}

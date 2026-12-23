@@ -1,0 +1,59 @@
+@use 'sass:map';
+@use 'sass:color';
+@use 'variables' as *;
+
+// Tarjeta blanca con borde fino (sin sombra pesada: el panel es sobrio).
+@mixin card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow;
+}
+
+// Botón de un color: fondo, texto y estado hover/disabled derivados.
+@mixin button-variant($bg, $fg: #fff) {
+  background: $bg;
+  color: $fg;
+  border-color: $bg;
+
+  &:hover:not(:disabled) {
+    background: color.adjust($bg, $lightness: -7%);
+    border-color: color.adjust($bg, $lightness: -7%);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+// Media query por nombre de breakpoint: @include respond-to(md) { ... }
+@mixin respond-to($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// Anillo de foco accesible, en el naranja de la marca.
+@mixin focus-ring($color: $color-accent) {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba($color, 0.28);
+  border-color: $color;
+}
+
+// Título expandido (Archivo al 125 % de ancho).
+@mixin display($size: $font-size-xl, $weight: 800) {
+  font-size: $size;
+  font-weight: $weight;
+  font-stretch: $font-stretch-display;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+// Ícono SVG embebido para el estado de un campo (check / alerta).
+@mixin field-icon($svg) {
+  background-image: url("data:image/svg+xml,#{$svg}");
+  background-repeat: no-repeat;
+  background-position: right $space-3 center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}

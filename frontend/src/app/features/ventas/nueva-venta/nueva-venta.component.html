@@ -1,0 +1,103 @@
+<app-modal [open]="open()" size="lg" title="Nueva venta al contado" (closed)="closed.emit()">
+  <!-- 1. Cliente -->
+  <section class="paso">
+    <h3><span>1</span> Cliente</h3>
+    <div class="fila">
+      <input class="input" placeholder="DNI (8) o RUC (11)" maxlength="11" inputmode="numeric" aria-label="Documento del cliente"
+        [ngModel]="documento()" (ngModelChange)="documento.set($event)" (keydown.enter)="buscarCliente()" />
+      <button type="button" class="btn btn-primary" [disabled]="buscando()" (click)="buscarCliente()">
+        <i class="bi bi-search"></i> {{ buscando() ? 'Buscando...' : 'Buscar' }}
+      </button>
+    </div>
+    @if (errorCliente(); as msg) {
+      <p class="text-danger mensaje">{{ msg }}</p>
+    }
+    @if (cliente(); as c) {
+      <p class="cliente">
+        <i class="bi bi-person-check"></i> <strong>{{ c.nombre }}</strong> · {{ c.documento }}
+        @if (!c.id) {
+          <span class="badge badge-primary">Nuevo (se registrará con la venta)</span>
+        }
+      </p>
+    }
+  </section>
+
+  <!-- 2. Comprobante -->
+  <section class="paso">
+    <h3><span>2</span> Comprobante</h3>
+    <div class="fila">
+      <select class="input" aria-label="Tipo de comprobante" [ngModel]="tipo()" (ngModelChange)="cambiarTipo($event)">
+        @for (t of tipos; track t.valor) {
+          <option [value]="t.valor" [disabled]="t.valor === 'FACTURA' && !facturaPermitida()">{{ t.etiqueta }}</option>
+        }
+      </select>
+      <input class="input serie" readonly aria-label="Serie" [value]="serie() ?? 'Sin serie'" />
+    </div>
+    @if (!facturaPermitida()) {
+      <small class="text-muted">La factura solo se emite a clientes con RUC (11 dígitos).</small>
+    }
+  </section>
+
+  <!-- 3. Productos -->
+  <section class="paso">
+    <h3><span>3</span> Productos</h3>
+    <input class="input" type="search" placeholder="Buscar producto por nombre o código..." aria-label="Buscar producto"
+      [ngModel]="filtro()" (ngModelChange)="filtro.set($event)" />
+    <ul class="catalogo">
+      @for (p of productosFiltrados(); track p.id) {
+        <li>
+          <span>{{ p.nombre }} <small class="text-muted">{{ p.codigo }} · stock {{ p.stock }}</small></span>
+          <span>S/ {{ p.precio | number: '1.2-2' }}</span>
+          <button type="button" class="btn btn-ghost btn-icon" title="Agregar" (click)="agregar(p)"><i class="bi bi-plus-circle"></i></button>
+        </li>
+      } @empty {
+        <li class="text-muted">No hay productos disponibles.</li>
+      }
+    </ul>
+
+    @if (items().length) {
+      <div class="table-wrapper">
+        <table class="table">
+          <thead>
+            <tr><th>Producto</th><th class="num">P. unit.</th><th class="num">Dscto.</th><th class="num">Cantidad</th><th class="num">Subtotal</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (i of items(); track i.productoId) {
+              <tr>
+                <td>{{ i.nombre }}</td>
+                <td class="num">S/ {{ i.precioUnitario | number: '1.2-2' }}</td>
+                <td class="num">{{ i.descuentoPorcentaje ? i.descuentoPorcentaje + '%' : '—' }}</td>
+                <td class="num">
+                  <input class="input cantidad" type="number" min="1" [max]="i.stock" [attr.aria-label]="'Cantidad de ' + i.nombre"
+                    [ngModel]="i.cantidad" (ngModelChange)="cantidad(i.productoId, $event)" />
+                  <small class="text-muted"> / {{ i.stock }}</small>
+                </td>
+                <td class="num">S/ {{ subtotalItem(i) | number: '1.2-2' }}</td>
+                <td><button type="button" class="btn btn-ghost btn-icon text-danger" title="Quitar" (click)="quitar(i.productoId)"><i class="bi bi-x-lg"></i></button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+  <!-- 4. Total -->
+  <section class="paso resumen">
+    <label>Descuento general (%)
+      <input class="input dscto" type="number" min="0" max="100" [ngModel]="descuentoGeneral()"
+        (ngModelChange)="descuentoGeneral.set(+$event < 0 ? 0 : +$event > 100 ? 100 : +$event)" />
+    </label>
+    <label class="obs">Observaciones
+      <input class="input" maxlength="500" [ngModel]="observaciones()" (ngModelChange)="observaciones.set($event)" />
+    </label>
+    <p class="total">Total: <strong>S/ {{ total() | number: '1.2-2' }}</strong></p>
+  </section>
+
+  <div footer>
+    <button type="button" class="btn btn-ghost" (click)="closed.emit()">Cancelar</button>
+    <button type="button" class="btn btn-success" [disabled]="!puedeRegistrar()" (click)="registrar()">
+      {{ saving() ? 'Registrando...' : 'Registrar venta' }}
+    </button>
+  </div>
+</app-modal>

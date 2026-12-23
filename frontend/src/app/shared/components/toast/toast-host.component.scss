@@ -1,0 +1,51 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.toasts {
+  position: fixed;
+  top: $space-4;
+  right: $space-4;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  max-width: 24rem;
+}
+
+.toast {
+  @include card;
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  font-size: $font-size-sm;
+  border-left: 4px solid $color-muted;
+  box-shadow: $shadow-lg;
+
+  span {
+    flex: 1;
+  }
+
+  button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: $color-muted;
+  }
+
+  &-success {
+    border-left-color: $color-success;
+
+    .bi {
+      color: $color-success;
+    }
+  }
+
+  &-error {
+    border-left-color: $color-danger;
+
+    .bi {
+      color: $color-danger;
+    }
+  }
+}

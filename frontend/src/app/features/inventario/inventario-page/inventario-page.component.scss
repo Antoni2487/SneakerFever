@@ -1,0 +1,71 @@
+@use 'variables' as *;
+
+.card + .card {
+  margin-top: $space-6;
+}
+
+h2 {
+  margin-bottom: $space-4;
+}
+
+.nombre {
+  font-weight: 600;
+}
+
+.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sale {
+  color: $color-danger;
+}
+
+.aviso-stock {
+  display: flex;
+  gap: $space-3;
+  margin-bottom: $space-6;
+  padding: $space-4;
+  border: 1px solid rgba($color-warning, 0.4);
+  border-left: 4px solid $color-warning;
+  border-radius: $radius;
+  background: rgba($color-warning, 0.07);
+
+  > .bi {
+    font-size: 1.25rem;
+    color: $color-warning;
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin: $space-2 0 0;
+  }
+}
+
+.chip {
+  padding: 0.125rem $space-2;
+  border-radius: 999px;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  font-size: $font-size-sm;
+}
+
+.kardex-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-bottom: $space-4;
+
+  h2 {
+    margin: 0;
+  }
+
+  .input {
+    max-width: 20rem;
+  }
+}

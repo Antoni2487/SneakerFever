@@ -1,0 +1,66 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.tarjetas {
+  display: grid;
+  gap: $space-4;
+
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.perfil {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &.inactivo {
+    opacity: 0.65;
+  }
+
+  > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: $space-2;
+
+    h2 {
+      margin: 0;
+      font-size: $font-size-lg;
+    }
+
+    p {
+      margin: $space-1 0 0;
+      font-size: $font-size-sm;
+    }
+  }
+
+  > footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    border-top: 1px solid $color-border;
+    padding-top: $space-2;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+}
+
+.chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.125rem $space-2;
+  border-radius: 999px;
+  background: rgba($color-primary, 0.1);
+  color: $color-primary-hover;
+}
