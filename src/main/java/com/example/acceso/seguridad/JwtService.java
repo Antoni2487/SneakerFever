@@ -17,9 +17,7 @@ import java.util.Date;
 import java.util.UUID;
 
 /**
- * Generación y validación de JWT (access + refresh) para el login de React.
- * Reemplaza la autenticación por HttpSession — ver AUDITORIA_INTEGRAL.md,
- * sección 9 (Bloque A).
+ * Generación y validación de los JWT del login (access + refresh).
  */
 @Service
 public class JwtService {

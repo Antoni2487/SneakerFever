@@ -116,7 +116,7 @@ public class UsuarioController {
         } catch (UsuarioService.AccesoDenegadoException e) {
             // Delegado a GlobalExceptionHandler, que lo traduce a 403 -- no
             // se atrapa localmente para no repetir la misma traduccion en
-            // cada metodo (ver AUDITORIA_TECNICA, hallazgo #6).
+            // cada metodo.
             throw e;
         } catch (Exception e) {
             log.error("Error al guardar usuario", e);
@@ -165,7 +165,7 @@ public class UsuarioController {
         } catch (UsuarioService.AccesoDenegadoException e) {
             // Delegado a GlobalExceptionHandler, que lo traduce a 403 -- no
             // se atrapa localmente para no repetir la misma traduccion en
-            // cada metodo (ver AUDITORIA_TECNICA, hallazgo #6).
+            // cada metodo.
             throw e;
         } catch (Exception e) {
             log.error("Error al eliminar usuario {}", id, e);
@@ -203,7 +203,7 @@ public class UsuarioController {
         } catch (UsuarioService.AccesoDenegadoException e) {
             // Delegado a GlobalExceptionHandler, que lo traduce a 403 -- no
             // se atrapa localmente para no repetir la misma traduccion en
-            // cada metodo (ver AUDITORIA_TECNICA, hallazgo #6).
+            // cada metodo.
             throw e;
         } catch (Exception e) {
             log.error("Error al cambiar estado de usuario {}", id, e);
